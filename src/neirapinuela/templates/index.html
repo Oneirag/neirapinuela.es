@@ -5,6 +5,12 @@
     <div class="container">
         <h1 class="hero-title">neirapinuela.es</h1>
         <p class="hero-subtitle">{{ _('Welcome to our family website') }}</p>
+        <div class="hero-cta">
+            <a href="{{ url_for('apps.apps_index') }}"
+                class="btn btn-primary btn-lg hero-cta-btn">
+                {{ _('Explore our apps') }}
+            </a>
+        </div>
         <div class="row mt-5">
             <div class="col-md-4 mb-3">
                 <a href="{{ url_for('main.family') }}" class="text-decoration-none">
@@ -60,13 +66,16 @@
                 {% for app_id, app_config in APPLICATIONS.items() %}
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card app-card h-100">
-                        <div class="card-body">
+                        <div class="card-body text-center">
+                            <div class="app-icon mx-auto mb-3">
+                                {{ app_config.get('icon', '⭐') }}
+                            </div>
                             <h5 class="card-title text-primary">{{ app_config.name }}</h5>
                             <p class="card-text">{{ app_config.description }}</p>
                              <div class="mb-2">
                                 <small class="text-muted">{{ _('Available to groups:') }}</small>
                                 {% for group in app_config.required_groups %}
-                                <span class="badge bg-info ms-1">{{ group }}</span>
+                                <span class="badge badge-group ms-1">{{ group }}</span>
                                 {% endfor %}
                             </div>
                             {% if app_config.requires_login %}
@@ -84,7 +93,7 @@
                                         <span class="badge bg-danger">{{ _('Missing Permission') }}</span>
                                     {% endif %}
                                 {% else %}
-                                    <span class="badge bg-secondary">{{ _('Login Required') }}</span>
+                                    <span class="badge badge-locked">{{ _('Login Required') }}</span>
                                 {% endif %}
                             {% else %}
                                 <span class="badge bg-success">{{ _('Public Access') }}</span>

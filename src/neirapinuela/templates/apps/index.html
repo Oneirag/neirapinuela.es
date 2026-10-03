@@ -14,7 +14,10 @@
         {% for app in apps %}
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card app-card h-100">
-                <div class="card-body">
+                <div class="card-body text-center">
+                    <div class="app-icon mx-auto mb-3">
+                        {{ app.icon }}
+                    </div>
                     <h5 class="card-title text-primary">{{ app.name }}</h5>
                     <p class="card-text">{{ app.description }}</p>
 
@@ -22,7 +25,7 @@
                     <div class="mb-3">
                         <small class="text-muted">{{ _('Available to groups:') }}</small><br>
                         {% for group in app.required_groups %}
-                        <span class="badge bg-info me-1">{{ group }}</span>
+                        <span class="badge badge-group me-1">{{ group }}</span>
                         {% endfor %}
                     </div>
                     {% endif %}
@@ -42,7 +45,7 @@
                                 <span class="badge bg-danger mb-2">{{ _('Missing Permission') }}</span>
                             {% endif %}
                         {% else %}
-                            <span class="badge bg-secondary mb-2">{{ _('Login Required') }}</span>
+                            <span class="badge badge-locked mb-2">{{ _('Login Required') }}</span>
                         {% endif %}
                     {% else %}
                         <span class="badge bg-success mb-2">{{ _('Public Access') }}</span>

@@ -203,6 +203,7 @@ def apps_index():
             {
                 "id": app_id,
                 "name": app_config["name"],
+                "icon": app_config.get("icon", "⭐"),
                 "url": app_config["url"],
                 "description": app_config["description"],
                 "required_groups": app_config["required_groups"],
