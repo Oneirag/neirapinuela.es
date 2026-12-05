@@ -1,0 +1,556 @@
+{
+  "map": "iberia",
+  "set": "provincias",
+  "items": [
+    {
+      "id": "provincia-15",
+      "name": "A Coruña",
+      "type": "provincia",
+      "solution": {
+        "xPct": 25.593,
+        "yPct": 17.31
+      },
+      "tol": 1.45,
+      "num": 1
+    },
+    {
+      "id": "provincia-01",
+      "name": "Álava",
+      "type": "provincia",
+      "solution": {
+        "xPct": 54.103,
+        "yPct": 20.059
+      },
+      "tol": 1.45,
+      "num": 2
+    },
+    {
+      "id": "provincia-02",
+      "name": "Albacete",
+      "type": "provincia",
+      "solution": {
+        "xPct": 57.756,
+        "yPct": 56.5
+      },
+      "tol": 1.45,
+      "num": 3
+    },
+    {
+      "id": "provincia-03",
+      "name": "Alicante",
+      "type": "provincia",
+      "solution": {
+        "xPct": 64.761,
+        "yPct": 59.673
+      },
+      "tol": 1.45,
+      "num": 4
+    },
+    {
+      "id": "provincia-04",
+      "name": "Almería",
+      "type": "provincia",
+      "solution": {
+        "xPct": 55.94,
+        "yPct": 71.361
+      },
+      "tol": 1.45,
+      "num": 5
+    },
+    {
+      "id": "provincia-33",
+      "name": "Asturias",
+      "type": "provincia",
+      "solution": {
+        "xPct": 37.851,
+        "yPct": 15.808
+      },
+      "tol": 1.45,
+      "num": 6
+    },
+    {
+      "id": "provincia-05",
+      "name": "Ávila",
+      "type": "provincia",
+      "solution": {
+        "xPct": 43.043,
+        "yPct": 40.599
+      },
+      "tol": 1.45,
+      "num": 7
+    },
+    {
+      "id": "provincia-06",
+      "name": "Badajoz",
+      "type": "provincia",
+      "solution": {
+        "xPct": 37.108,
+        "yPct": 57.562
+      },
+      "tol": 1.45,
+      "num": 8
+    },
+    {
+      "id": "provincia-08",
+      "name": "Barcelona",
+      "type": "provincia",
+      "solution": {
+        "xPct": 77.422,
+        "yPct": 30.031
+      },
+      "tol": 1.45,
+      "num": 9
+    },
+    {
+      "id": "provincia-09",
+      "name": "Burgos",
+      "type": "provincia",
+      "solution": {
+        "xPct": 49.699,
+        "yPct": 24.279
+      },
+      "tol": 1.45,
+      "num": 10
+    },
+    {
+      "id": "provincia-10",
+      "name": "Cáceres",
+      "type": "provincia",
+      "solution": {
+        "xPct": 37.018,
+        "yPct": 48.43
+      },
+      "tol": 1.45,
+      "num": 11
+    },
+    {
+      "id": "provincia-11",
+      "name": "Cádiz",
+      "type": "provincia",
+      "solution": {
+        "xPct": 39.0,
+        "yPct": 77.209
+      },
+      "tol": 1.45,
+      "num": 12
+    },
+    {
+      "id": "provincia-39",
+      "name": "Cantabria",
+      "type": "provincia",
+      "solution": {
+        "xPct": 47.57,
+        "yPct": 16.677
+      },
+      "tol": 1.45,
+      "num": 13
+    },
+    {
+      "id": "provincia-12",
+      "name": "Castellón",
+      "type": "provincia",
+      "solution": {
+        "xPct": 66.852,
+        "yPct": 43.61
+      },
+      "tol": 1.45,
+      "num": 14
+    },
+    {
+      "id": "provincia-13",
+      "name": "Ciudad Real",
+      "type": "provincia",
+      "solution": {
+        "xPct": 48.645,
+        "yPct": 55.651
+      },
+      "tol": 1.45,
+      "num": 15
+    },
+    {
+      "id": "provincia-14",
+      "name": "Córdoba",
+      "type": "provincia",
+      "solution": {
+        "xPct": 43.722,
+        "yPct": 64.092
+      },
+      "tol": 1.45,
+      "num": 16
+    },
+    {
+      "id": "provincia-16",
+      "name": "Cuenca",
+      "type": "provincia",
+      "solution": {
+        "xPct": 56.681,
+        "yPct": 46.742
+      },
+      "tol": 1.45,
+      "num": 17
+    },
+    {
+      "id": "provincia-17",
+      "name": "Girona",
+      "type": "provincia",
+      "solution": {
+        "xPct": 80.851,
+        "yPct": 26.416
+      },
+      "tol": 1.45,
+      "num": 18
+    },
+    {
+      "id": "provincia-18",
+      "name": "Granada",
+      "type": "provincia",
+      "solution": {
+        "xPct": 51.373,
+        "yPct": 70.27
+      },
+      "tol": 1.45,
+      "num": 19
+    },
+    {
+      "id": "provincia-19",
+      "name": "Guadalajara",
+      "type": "provincia",
+      "solution": {
+        "xPct": 54.568,
+        "yPct": 38.386
+      },
+      "tol": 1.45,
+      "num": 20
+    },
+    {
+      "id": "provincia-20",
+      "name": "Guipúzcoa",
+      "type": "provincia",
+      "solution": {
+        "xPct": 56.7,
+        "yPct": 17.147
+      },
+      "tol": 1.45,
+      "num": 21
+    },
+    {
+      "id": "provincia-21",
+      "name": "Huelva",
+      "type": "provincia",
+      "solution": {
+        "xPct": 33.702,
+        "yPct": 67.883
+      },
+      "tol": 1.45,
+      "num": 22
+    },
+    {
+      "id": "provincia-22",
+      "name": "Huesca",
+      "type": "provincia",
+      "solution": {
+        "xPct": 67.217,
+        "yPct": 25.733
+      },
+      "tol": 1.45,
+      "num": 23
+    },
+    {
+      "id": "provincia-07",
+      "name": "Islas Baleares",
+      "type": "provincia",
+      "solution": {
+        "xPct": 82.249,
+        "yPct": 49.313
+      },
+      "tol": 1.45,
+      "num": 24
+    },
+    {
+      "id": "provincia-23",
+      "name": "Jaén",
+      "type": "provincia",
+      "solution": {
+        "xPct": 50.501,
+        "yPct": 63.867
+      },
+      "tol": 1.45,
+      "num": 25
+    },
+    {
+      "id": "provincia-26",
+      "name": "La Rioja",
+      "type": "provincia",
+      "solution": {
+        "xPct": 55.081,
+        "yPct": 25.074
+      },
+      "tol": 1.45,
+      "num": 26
+    },
+    {
+      "id": "provincia-35",
+      "name": "Las Palmas",
+      "type": "provincia",
+      "solution": {
+        "xPct": 16.203,
+        "yPct": 84.962
+      },
+      "tol": 1.45,
+      "num": 27
+    },
+    {
+      "id": "provincia-24",
+      "name": "León",
+      "type": "provincia",
+      "solution": {
+        "xPct": 38.604,
+        "yPct": 21.934
+      },
+      "tol": 1.45,
+      "num": 28
+    },
+    {
+      "id": "provincia-25",
+      "name": "Lleida",
+      "type": "provincia",
+      "solution": {
+        "xPct": 72.778,
+        "yPct": 27.185
+      },
+      "tol": 1.45,
+      "num": 29
+    },
+    {
+      "id": "provincia-27",
+      "name": "Lugo",
+      "type": "provincia",
+      "solution": {
+        "xPct": 30.639,
+        "yPct": 18.348
+      },
+      "tol": 1.45,
+      "num": 30
+    },
+    {
+      "id": "provincia-28",
+      "name": "Madrid",
+      "type": "provincia",
+      "solution": {
+        "xPct": 49.147,
+        "yPct": 41.3
+      },
+      "tol": 1.45,
+      "num": 31
+    },
+    {
+      "id": "provincia-29",
+      "name": "Málaga",
+      "type": "provincia",
+      "solution": {
+        "xPct": 44.137,
+        "yPct": 74.83
+      },
+      "tol": 1.45,
+      "num": 32
+    },
+    {
+      "id": "provincia-30",
+      "name": "Murcia",
+      "type": "provincia",
+      "solution": {
+        "xPct": 60.216,
+        "yPct": 64.011
+      },
+      "tol": 1.45,
+      "num": 33
+    },
+    {
+      "id": "provincia-31",
+      "name": "Navarra",
+      "type": "provincia",
+      "solution": {
+        "xPct": 59.405,
+        "yPct": 21.493
+      },
+      "tol": 1.45,
+      "num": 34
+    },
+    {
+      "id": "provincia-32",
+      "name": "Ourense",
+      "type": "provincia",
+      "solution": {
+        "xPct": 29.917,
+        "yPct": 25.785
+      },
+      "tol": 1.45,
+      "num": 35
+    },
+    {
+      "id": "provincia-34",
+      "name": "Palencia",
+      "type": "provincia",
+      "solution": {
+        "xPct": 45.064,
+        "yPct": 24.205
+      },
+      "tol": 1.45,
+      "num": 36
+    },
+    {
+      "id": "provincia-36",
+      "name": "Pontevedra",
+      "type": "provincia",
+      "solution": {
+        "xPct": 25.609,
+        "yPct": 23.608
+      },
+      "tol": 1.45,
+      "num": 37
+    },
+    {
+      "id": "provincia-37",
+      "name": "Salamanca",
+      "type": "provincia",
+      "solution": {
+        "xPct": 37.486,
+        "yPct": 38.462
+      },
+      "tol": 1.45,
+      "num": 38
+    },
+    {
+      "id": "provincia-38",
+      "name": "Santa Cruz de Tenerife",
+      "type": "provincia",
+      "solution": {
+        "xPct": 7.879,
+        "yPct": 85.571
+      },
+      "tol": 1.45,
+      "num": 39
+    },
+    {
+      "id": "provincia-40",
+      "name": "Segovia",
+      "type": "provincia",
+      "solution": {
+        "xPct": 47.471,
+        "yPct": 35.127
+      },
+      "tol": 1.45,
+      "num": 40
+    },
+    {
+      "id": "provincia-41",
+      "name": "Sevilla",
+      "type": "provincia",
+      "solution": {
+        "xPct": 39.39,
+        "yPct": 69.168
+      },
+      "tol": 1.45,
+      "num": 41
+    },
+    {
+      "id": "provincia-42",
+      "name": "Soria",
+      "type": "provincia",
+      "solution": {
+        "xPct": 54.738,
+        "yPct": 31.037
+      },
+      "tol": 1.45,
+      "num": 42
+    },
+    {
+      "id": "provincia-43",
+      "name": "Tarragona",
+      "type": "provincia",
+      "solution": {
+        "xPct": 71.641,
+        "yPct": 35.895
+      },
+      "tol": 1.45,
+      "num": 43
+    },
+    {
+      "id": "provincia-44",
+      "name": "Teruel",
+      "type": "provincia",
+      "solution": {
+        "xPct": 63.535,
+        "yPct": 39.775
+      },
+      "tol": 1.45,
+      "num": 44
+    },
+    {
+      "id": "provincia-45",
+      "name": "Toledo",
+      "type": "provincia",
+      "solution": {
+        "xPct": 47.001,
+        "yPct": 47.68
+      },
+      "tol": 1.45,
+      "num": 45
+    },
+    {
+      "id": "provincia-46",
+      "name": "Valencia",
+      "type": "provincia",
+      "solution": {
+        "xPct": 63.69,
+        "yPct": 51.772
+      },
+      "tol": 1.45,
+      "num": 46
+    },
+    {
+      "id": "provincia-47",
+      "name": "Valladolid",
+      "type": "provincia",
+      "solution": {
+        "xPct": 43.546,
+        "yPct": 30.937
+      },
+      "tol": 1.45,
+      "num": 47
+    },
+    {
+      "id": "provincia-48",
+      "name": "Vizcaya",
+      "type": "provincia",
+      "solution": {
+        "xPct": 53.417,
+        "yPct": 16.268
+      },
+      "tol": 1.45,
+      "num": 48
+    },
+    {
+      "id": "provincia-49",
+      "name": "Zamora",
+      "type": "provincia",
+      "solution": {
+        "xPct": 37.91,
+        "yPct": 30.064
+      },
+      "tol": 1.45,
+      "num": 49
+    },
+    {
+      "id": "provincia-50",
+      "name": "Zaragoza",
+      "type": "provincia",
+      "solution": {
+        "xPct": 62.292,
+        "yPct": 31.023
+      },
+      "tol": 1.45,
+      "num": 50
+    }
+  ]
+}
