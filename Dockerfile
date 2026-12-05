@@ -8,20 +8,21 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     FLASK_ENV=production \
     FLASK_HOST=0.0.0.0 \
     FLASK_PORT=8000 \
+    HOME=/home/app \
     PYTHONPATH=/app/src
 
 WORKDIR /app
 
 RUN groupadd --system --gid 10001 app \
-    && useradd --uid 10001 --gid app --home-dir /app --no-create-home --shell /usr/sbin/nologin app
+    && useradd --uid 10001 --gid app --create-home --home-dir /home/app --shell /usr/sbin/nologin app
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
-RUN mkdir -p /app/src/neirapinuela/instance \
-    && chown app:app /app/src/neirapinuela/instance
+RUN mkdir -p /app/src/instance \
+    && chown app:app /app/src/instance
 
 WORKDIR /app/src
 USER app
