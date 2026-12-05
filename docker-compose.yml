@@ -1,5 +1,5 @@
 services:
-  app:
+  neirapinuela.es:
     image: neirapinuela-app:${APP_VERSION:-4.0.1}
     build:
       context: .

@@ -98,7 +98,7 @@ Genera una clave secreta y arranca la aplicación:
 ```bash
 export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 docker compose up --build -d
-docker compose logs -f app
+docker compose logs -f neirapinuela.es
 ```
 
 Compose expone la aplicación en `127.0.0.1:8000`, lista para usar detrás de un

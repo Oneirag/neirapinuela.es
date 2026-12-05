@@ -465,13 +465,34 @@ const GeoApp = (() => {
   }
 
 
-  // Nueva función: verificar si un punto está cerca de cualquier solución
   function isNearAnySolution(placed, solutions, tol) {
     // Si solutions es un objeto (punto único), convertir a array
     const solutionArray = Array.isArray(solutions) ? solutions : [solutions];
 
     // Verificar si está cerca de alguno de los puntos de solución
     return solutionArray.some(sol => distancePct(placed, sol) <= tol);
+  }
+
+  function isPointInsideMappedRegion(item, placed) {
+    const isSpainRegionSet = state.currentMapKey === 'iberia'
+      && ['provincias', 'comunidades'].includes(state.currentSetKey);
+    if (!isSpainRegionSet || typeof DOMPoint === 'undefined') return null;
+
+    const mapSvg = state.svgHolder.querySelector('svg');
+    const region = mapSvg?.querySelector(`#${item.id}`);
+    if (!region || typeof region.isPointInFill !== 'function') return null;
+
+    const vb = state.overlay.viewBox.baseVal;
+    const point = new DOMPoint(
+      vb.x + (placed.xPct / 100) * vb.width,
+      vb.y + (placed.yPct / 100) * vb.height
+    );
+
+    try {
+      return region.isPointInFill(point);
+    } catch (error) {
+      return null;
+    }
   }
 
   function checkAnswers() {
@@ -487,7 +508,8 @@ const GeoApp = (() => {
 
       // Soportar tanto solución única como múltiple
       const solutions = Array.isArray(it.solution) ? it.solution : [it.solution];
-      const isCorrect = isNearAnySolution(placed, solutions, tol);
+      const isInsideRegion = isPointInsideMappedRegion(it, placed);
+      const isCorrect = isInsideRegion ?? isNearAnySolution(placed, solutions, tol);
 
       g.classList.toggle('correct', isCorrect);
       g.classList.toggle('wrong', !isCorrect);
