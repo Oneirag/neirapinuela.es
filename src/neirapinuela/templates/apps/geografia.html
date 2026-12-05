@@ -230,8 +230,8 @@
           <div class="controls">
             <label class="form-label">{{_('Mapa')}}</label>
             <select id="map-select" class="form-select form-select-sm">
-              <!--<option value="iberia">Península Ibérica</option> -->
               <option value="europe">{{_('Europa')}}</option>
+              <option value="iberia">{{_('España')}}</option>
               <option value="africa">{{_('África')}}</option>
               <option value="north_america">{{_('América del Norte')}}</option>
               <option value="south_america">{{_('América del Sur')}}</option>
@@ -293,7 +293,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       GeoApp.init({
         maps: {
-          iberia: "{{ url_for('static', filename='maps/iberia.svg') }}",
+          iberia: {
+            provincias: "{{ url_for('static', filename='maps/spain_provincias.svg') }}",
+            comunidades: "{{ url_for('static', filename='maps/spain_comunidades.svg') }}"
+          },
           europe: "{{ url_for('static', filename='maps/europe.svg') }}",
           africa: "{{ url_for('static', filename='maps/africa.jpg') }}",
           north_america: "{{ url_for('static', filename='maps/north_america.jpg') }}",
@@ -303,7 +306,8 @@
         },
         dataByMapAndSet: {
           iberia: {
-            puntos: "{{ url_for('static', filename='data/iberia_puntos.json') }}"
+            provincias: "{{ url_for('static', filename='data/spain_provincias_puntos.json') }}",
+            comunidades: "{{ url_for('static', filename='data/spain_comunidades_puntos.json') }}"
           },
           europe: {
             puntos: "{{ url_for('static', filename='data/europe_puntos.json') }}"
@@ -323,6 +327,18 @@
           world: {
             puntos: "{{ url_for('static', filename='data/world_puntos.json') }}"
           }
+        },
+        setLabels: {
+          iberia: {
+            provincias: "Provincias · 5.º Primaria",
+            comunidades: "Comunidades autónomas · 5.º Primaria"
+          },
+          europe: { puntos: "1.º ESO" },
+          africa: { puntos: "1.º ESO" },
+          north_america: { puntos: "1.º ESO" },
+          south_america: { puntos: "1.º ESO" },
+          asia: { puntos: "1.º ESO" },
+          world: { puntos: "1.º ESO" }
         }
       });
     });

@@ -13,7 +13,7 @@ def login():
         return redirect(url_for('main.index'))
     
     redirect_uri = url_for('auth.callback', _external=True)
-    # Match the exact redirect_uri in Authelia: https://www.neirapinuela.es/oauth/callback/
+    # Match the exact redirect_uri in authentik: https://www.neirapinuela.es/oauth/callback/
     if 'neirapinuela.es' in redirect_uri and 'www.' not in redirect_uri:
         redirect_uri = redirect_uri.replace('neirapinuela.es', 'www.neirapinuela.es')
     
@@ -25,13 +25,13 @@ def login():
     if next_page:
         session['next_page'] = next_page
         
-    return oauth.authelia.authorize_redirect(redirect_uri)
+    return oauth.authentik.authorize_redirect(redirect_uri)
 
 
 @bp.route('/callback/')
 def callback():
     try:
-        token = oauth.authelia.authorize_access_token()
+        token = oauth.authentik.authorize_access_token()
         userinfo = token.get('userinfo')
         if userinfo:
             # Prioritize real name over username as requested

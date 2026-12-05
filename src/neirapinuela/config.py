@@ -45,9 +45,9 @@ class Config:
 
     FAMILY_MEMBERS = {
         "oscar": {"name": "Oscar", "role": _l("padre"), "color": "#198754"},
-        "eva": {"name": "Eva", "role": _l("madre"), "color": "#198754"},
-        "pablo": {"name": "Pablo", "role": _l("hijo"), "color": "#198754"},
-        "carlitos": {"name": "Carlitos", "role": _l("hijo"), "color": "#198754"},
+        "eva": {"name": "Eva", "role": _l("madre"), "color": "#e85d8a"},
+        "pablo": {"name": "Pablo", "role": _l("hijo"), "color": "#3b82f6"},
+        "carlitos": {"name": "Carlitos", "role": _l("hijo"), "color": "#f59e0b"},
     }
 
     # OIDC Configuration
@@ -64,6 +64,7 @@ class Config:
     APPLICATIONS = {
         "mecanografia": {
             "name": _l("Mecanografía"),
+            "icon": "⌨️",
             "url": "/apps/mecanografia",
             "requires_login": False,
             "required_groups": [],
@@ -71,6 +72,7 @@ class Config:
         },
         "geografia": {
             "name": _l("Geografía"),
+            "icon": "🌍",
             "url": "/apps/geografia",
             "requires_login": False,
             "required_groups": [],
@@ -78,6 +80,7 @@ class Config:
         },
         "grafana": {
             "name": "Grafana",
+            "icon": "📊",
             "url": "https://grafana.neirapinuela.es",
             "requires_login": True,
             "required_groups": ["admins"],
@@ -85,6 +88,7 @@ class Config:
         },
         "quiz": {
             "name": _l("Quiz"),
+            "icon": "❓",
             "url": "/apps/quiz",
             "requires_login": False,
             "required_groups": [],
@@ -92,6 +96,7 @@ class Config:
         },
         "gas": {
             "name": _l("Gas"),
+            "icon": "🔥",
             "url": "/apps/gas",
             "requires_login": False,
             "required_groups": [],
@@ -99,6 +104,7 @@ class Config:
         },
         "euro_coin_game": {
             "name": _l("Euro Coin Game"),
+            "icon": "🪙",
             "url": "/apps/euro_coin_game",
             "requires_login": False,
             "required_groups": [],
@@ -106,6 +112,7 @@ class Config:
         },
         "measurements": {
             "name": _l("Conversor de Unidades"),
+            "icon": "📏",
             "url": "/apps/measurements",
             "requires_login": False,
             "required_groups": [],
@@ -113,6 +120,7 @@ class Config:
         },
         "multiplications": {
             "name": _l("Multiplicaciones"),
+            "icon": "✖️",
             "url": "/apps/multiplications",
             "requires_login": False,
             "required_groups": [],
@@ -120,6 +128,7 @@ class Config:
         },
         "sudoku": {
             "name": _l("Sudoku Avanzado"),
+            "icon": "🔢",
             "url": "/apps/sudoku",
             "requires_login": True,
             "required_groups": ["admins", "family"],
@@ -127,6 +136,7 @@ class Config:
         },
         "wordle": {
             "name": _l("Wordle ES"),
+            "icon": "🅰️",
             "url": "/apps/wordle",
             "requires_login": True,
             "required_groups": ["admins", "family"],
@@ -134,6 +144,7 @@ class Config:
         },
         "sopas": {
             "name": _l("Sopas de Letras"),
+            "icon": "🔍",
             "url": "/apps/sopas",
             "requires_login": True,
             "required_groups": ["admins", "family"],
@@ -141,6 +152,7 @@ class Config:
         },
         "ecuaciones": {
             "name": "Ecuaciones",
+            "icon": "∑",
             "url": "/apps/ecuaciones",
             "requires_login": False,
             "required_groups": ["pablo"],

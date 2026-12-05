@@ -38,6 +38,7 @@ const GeoApp = (() => {
     // UI listeners
     $('#map-select').addEventListener('change', (e) => {
       state.currentMapKey = e.target.value;
+      populateSetOptions();
       loadMapAndData();
     });
     $('#set-select').addEventListener('change', (e) => {
@@ -61,14 +62,43 @@ const GeoApp = (() => {
     setupDragAndDrop();
     setupAuthoringAid();
 
+    populateSetOptions();
     loadMapAndData();
+  }
+
+  function populateSetOptions() {
+    const select = $('#set-select');
+    const availableSets = state.config.dataByMapAndSet[state.currentMapKey] || {};
+    const setKeys = Object.keys(availableSets);
+    const selectedSet = setKeys.includes(state.currentSetKey) ? state.currentSetKey : setKeys[0];
+
+    select.innerHTML = '';
+    setKeys.forEach((setKey) => {
+      const option = document.createElement('option');
+      option.value = setKey;
+      option.textContent = state.config.setLabels?.[state.currentMapKey]?.[setKey] || setKey;
+      select.appendChild(option);
+    });
+
+    state.currentSetKey = selectedSet || '';
+    select.value = state.currentSetKey;
   }
 
   async function loadMapAndData() {
     clearVisuals();
 
-    const mapUrl = state.config.maps[state.currentMapKey];
+    const mapConfig = state.config.maps[state.currentMapKey];
+    const mapUrl = typeof mapConfig === 'string'
+      ? mapConfig
+      : mapConfig?.[state.currentSetKey];
     const dataUrl = state.config.dataByMapAndSet[state.currentMapKey]?.[state.currentSetKey];
+    if (!mapUrl || !dataUrl) {
+      state.items = [];
+      state.score.total = 0;
+      $('#score-total').textContent = '0';
+      renderItems();
+      return;
+    }
 
     // Determine if it's an image or an SVG based on extension
     const isImage = /\.(jpg|jpeg|png)$/i.test(mapUrl);
@@ -157,6 +187,8 @@ const GeoApp = (() => {
     state.linksLayer.innerHTML = '';
     state.solutionsLayer.innerHTML = '';
     state.placed = {};
+    state.selectedItemId = null;
+    solutionsVisible = false;
     state.score.correct = 0;
     $('#score-correct').textContent = '0';
     // Quitar clases "placed" en labels si existían
@@ -165,6 +197,7 @@ const GeoApp = (() => {
 
   function renderItems() {
     state.itemsListEl.innerHTML = '';
+    state.stageEl.classList.toggle('many-items', state.items.length > 30);
     state.items.forEach((it, idx) => {
       const num = it.num ?? (idx + 1);
       it.num = num;
@@ -305,11 +338,13 @@ const GeoApp = (() => {
     const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     circle.setAttribute('cx', x);
     circle.setAttribute('cy', y);
-    circle.setAttribute('r', 22);
+    const compact = state.items.length > 30;
+    circle.setAttribute('r', compact ? 13 : 22);
 
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     text.setAttribute('x', x);
     text.setAttribute('y', y + 1);
+    if (compact) text.style.fontSize = '13px';
     text.textContent = num;
 
     g.appendChild(circle);
@@ -501,11 +536,12 @@ const GeoApp = (() => {
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         c.setAttribute('cx', x);
         c.setAttribute('cy', y);
-        c.setAttribute('r', 14);
+        c.setAttribute('r', state.items.length > 30 ? 8 : 14);
 
         const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         t.setAttribute('x', x);
         t.setAttribute('y', y + 1);
+        if (state.items.length > 30) t.style.fontSize = '10px';
         // Si hay múltiples puntos, mostrar número con sufijo
         // t.textContent = solutions.length > 1 ? `${it.num}.${idx + 1}` : (it.num ?? '?');
         t.textContent = (it.num ?? '?');

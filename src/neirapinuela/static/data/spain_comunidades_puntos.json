@@ -1,0 +1,215 @@
+{
+  "map": "iberia",
+  "set": "comunidades",
+  "items": [
+    {
+      "id": "comunidad-01",
+      "name": "Andalucía",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 44.875,
+        "yPct": 68.919
+      },
+      "tol": 2.1,
+      "num": 1
+    },
+    {
+      "id": "comunidad-02",
+      "name": "Aragón",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 64.304,
+        "yPct": 31.949
+      },
+      "tol": 2.1,
+      "num": 2
+    },
+    {
+      "id": "comunidad-03",
+      "name": "Asturias",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 37.851,
+        "yPct": 15.808
+      },
+      "tol": 2.1,
+      "num": 3
+    },
+    {
+      "id": "comunidad-05",
+      "name": "Canarias",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 7.879,
+        "yPct": 85.571
+      },
+      "tol": 2.1,
+      "num": 4
+    },
+    {
+      "id": "comunidad-06",
+      "name": "Cantabria",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 47.57,
+        "yPct": 16.677
+      },
+      "tol": 2.1,
+      "num": 5
+    },
+    {
+      "id": "comunidad-08",
+      "name": "Castilla-La Mancha",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 52.671,
+        "yPct": 49.617
+      },
+      "tol": 2.1,
+      "num": 6
+    },
+    {
+      "id": "comunidad-07",
+      "name": "Castilla y León",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 43.825,
+        "yPct": 29.848
+      },
+      "tol": 2.1,
+      "num": 7
+    },
+    {
+      "id": "comunidad-09",
+      "name": "Cataluña",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 75.166,
+        "yPct": 29.412
+      },
+      "tol": 2.1,
+      "num": 8
+    },
+    {
+      "id": "comunidad-18",
+      "name": "Ceuta",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 41.049,
+        "yPct": 83.237
+      },
+      "tol": 2.1,
+      "num": 9
+    },
+    {
+      "id": "comunidad-13",
+      "name": "Comunidad de Madrid",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 49.147,
+        "yPct": 41.3
+      },
+      "tol": 2.1,
+      "num": 10
+    },
+    {
+      "id": "comunidad-10",
+      "name": "Comunidad Valenciana",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 64.89,
+        "yPct": 51.364
+      },
+      "tol": 2.1,
+      "num": 11
+    },
+    {
+      "id": "comunidad-11",
+      "name": "Extremadura",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 37.063,
+        "yPct": 53.17
+      },
+      "tol": 2.1,
+      "num": 12
+    },
+    {
+      "id": "comunidad-12",
+      "name": "Galicia",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 28.338,
+        "yPct": 20.674
+      },
+      "tol": 2.1,
+      "num": 13
+    },
+    {
+      "id": "comunidad-04",
+      "name": "Islas Baleares",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 82.249,
+        "yPct": 49.313
+      },
+      "tol": 2.1,
+      "num": 14
+    },
+    {
+      "id": "comunidad-17",
+      "name": "La Rioja",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 55.081,
+        "yPct": 25.074
+      },
+      "tol": 2.1,
+      "num": 15
+    },
+    {
+      "id": "comunidad-19",
+      "name": "Melilla",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 52.951,
+        "yPct": 88.697
+      },
+      "tol": 2.1,
+      "num": 16
+    },
+    {
+      "id": "comunidad-15",
+      "name": "Navarra",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 59.405,
+        "yPct": 21.493
+      },
+      "tol": 2.1,
+      "num": 17
+    },
+    {
+      "id": "comunidad-16",
+      "name": "País Vasco",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 54.579,
+        "yPct": 18.173
+      },
+      "tol": 2.1,
+      "num": 18
+    },
+    {
+      "id": "comunidad-14",
+      "name": "Región de Murcia",
+      "type": "comunidad autónoma",
+      "solution": {
+        "xPct": 60.216,
+        "yPct": 64.011
+      },
+      "tol": 2.1,
+      "num": 19
+    }
+  ]
+}

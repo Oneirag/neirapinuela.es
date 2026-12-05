@@ -12,7 +12,7 @@
                 <div class="card-body">
                     <h3 class="card-title text-primary">{{ _('Our Website') }}</h3>
                     <p class="card-text">
-                        {{ _('Welcome to the Neira Pinuela family website! This is our personal space on the internet where we share our projects, applications, and family moments.') }}
+                        {{ _('Welcome to the Neira Pinuela family website — our home base on the web. Here we build and share a growing collection of family applications for learning, playing, and keeping our home running. Public apps are open to everyone, while family-only apps live behind a secure login.') }}
                     </p>
                 </div>
             </div>
@@ -23,7 +23,8 @@
                     <ul class="list-unstyled">
                         <li><strong>Backend:</strong> Flask (Python)</li>
                         <li><strong>Frontend:</strong> Bootstrap 5</li>
-                        <li><strong>Authentication:</strong> Authelia (OIDC 1.0)</li>
+                        <li><strong>Authentication:</strong> OIDC / OAuth 2.0 with authentik</li>
+                        <li><strong>Security:</strong> Multi-factor authentication (TOTP)</li>
                         <li><strong>Server:</strong> Gunicorn with Gevent</li>
                         <li><strong>Web Server:</strong> Nginx</li>
                         <li><strong>Languages:</strong> Spanish & English</li>
@@ -47,7 +48,7 @@
                                      <div>
                                         <small class="text-muted">{{ _('Available to groups:') }}</small>
                                         {% for group in app_config.required_groups %}
-                                            <span class="badge bg-info ms-1">{{ group }}</span>
+                                            <span class="badge badge-group ms-1">{{ group }}</span>
                                         {% endfor %}
                                     </div>
                                 </div>
