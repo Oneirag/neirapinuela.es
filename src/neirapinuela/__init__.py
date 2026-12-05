@@ -115,7 +115,7 @@ def create_app(config_class=Config):
 
     oauth.init_app(app)
     oauth.register(
-        name="authelia",
+        name="authentik",
         client_id=app.config.get("AUTH_OIDC_CLIENT_ID"),
         client_secret=app.config.get("AUTH_OIDC_CLIENT_SECRET"),
         server_metadata_url=app.config.get("AUTH_OIDC_CONF_URL"),

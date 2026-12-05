@@ -25,13 +25,13 @@ def login():
     if next_page:
         session['next_page'] = next_page
         
-    return oauth.authelia.authorize_redirect(redirect_uri)
+    return oauth.authentik.authorize_redirect(redirect_uri)
 
 
 @bp.route('/callback/')
 def callback():
     try:
-        token = oauth.authelia.authorize_access_token()
+        token = oauth.authentik.authorize_access_token()
         userinfo = token.get('userinfo')
         if userinfo:
             # Prioritize real name over username as requested
