@@ -8,6 +8,7 @@
 //
 // VALID_WORDS_EXTRA: palabras adicionales aceptadas como intento válido
 //   aunque no sean respuesta. Ampliar con palabras menos comunes.
+// El diccionario general de intentos está en wordle-dictionary.js.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const ANSWER_WORDS = [

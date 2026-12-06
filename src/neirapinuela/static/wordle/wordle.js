@@ -1,5 +1,5 @@
-// ─── Palabras cargadas desde wordle-words.js ─────────────────────────────────
-// Edita /static/wordle/wordle-words.js para añadir o cambiar palabras.
+// ─── Palabras cargadas desde wordle-words.js y wordle-dictionary.js ──────────
+// Las respuestas se mantienen seleccionadas; el diccionario amplio valida los intentos.
 
 // Solo palabras de 5 letras y letras españolas válidas
 const ANSWERS = [...new Set(ANSWER_WORDS)].filter(
@@ -7,7 +7,7 @@ const ANSWERS = [...new Set(ANSWER_WORDS)].filter(
 );
 
 const VALID_WORDS = new Set(
-    [...ANSWER_WORDS, ...VALID_WORDS_EXTRA].filter(
+    [...ANSWER_WORDS, ...VALID_WORDS_EXTRA, ...SPANISH_FIVE_LETTER_WORDS].filter(
         w => w.length === 5 && /^[a-záéíóúüñ]+$/i.test(w)
     )
 );
