@@ -1,5 +1,7 @@
 /* global html2canvas */
 const GeoApp = (() => {
+  const SELECTION_STORAGE_KEY = 'neirapinuela.geografia.selection.v1';
+
   const state = {
     config: null,
     currentMapKey: 'europe',
@@ -39,10 +41,12 @@ const GeoApp = (() => {
     $('#map-select').addEventListener('change', (e) => {
       state.currentMapKey = e.target.value;
       populateSetOptions();
+      saveSelection();
       loadMapAndData();
     });
     $('#set-select').addEventListener('change', (e) => {
       state.currentSetKey = e.target.value;
+      saveSelection();
       loadMapAndData();
     });
     $('#toggle-names').addEventListener('change', (e) => {
@@ -62,8 +66,45 @@ const GeoApp = (() => {
     setupDragAndDrop();
     setupAuthoringAid();
 
+    restoreSelection();
     populateSetOptions();
     loadMapAndData();
+  }
+
+  function restoreSelection() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY) || 'null');
+      if (!saved || typeof saved !== 'object') return;
+
+      const mapSelect = $('#map-select');
+      const visibleMaps = Array.from(mapSelect.options, option => option.value);
+      const savedMap = visibleMaps.includes(saved.map)
+        && state.config.dataByMapAndSet[saved.map]
+        && state.config.maps[saved.map];
+
+      if (!savedMap) return;
+
+      state.currentMapKey = saved.map;
+      mapSelect.value = saved.map;
+
+      const availableSets = state.config.dataByMapAndSet[saved.map] || {};
+      if (Object.prototype.hasOwnProperty.call(availableSets, saved.set)) {
+        state.currentSetKey = saved.set;
+      }
+    } catch (error) {
+      // Si el almacenamiento del navegador no está disponible, usar los valores por defecto.
+    }
+  }
+
+  function saveSelection() {
+    try {
+      localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({
+        map: state.currentMapKey,
+        set: state.currentSetKey
+      }));
+    } catch (error) {
+      // La aplicación sigue funcionando aunque no se pueda guardar la selección.
+    }
   }
 
   function populateSetOptions() {
