@@ -1,5 +1,7 @@
 /* global html2canvas */
 const GeoApp = (() => {
+  const SELECTION_STORAGE_KEY = 'neirapinuela.geografia.selection.v1';
+
   const state = {
     config: null,
     currentMapKey: 'europe',
@@ -39,10 +41,12 @@ const GeoApp = (() => {
     $('#map-select').addEventListener('change', (e) => {
       state.currentMapKey = e.target.value;
       populateSetOptions();
+      saveSelection();
       loadMapAndData();
     });
     $('#set-select').addEventListener('change', (e) => {
       state.currentSetKey = e.target.value;
+      saveSelection();
       loadMapAndData();
     });
     $('#toggle-names').addEventListener('change', (e) => {
@@ -62,8 +66,45 @@ const GeoApp = (() => {
     setupDragAndDrop();
     setupAuthoringAid();
 
+    restoreSelection();
     populateSetOptions();
     loadMapAndData();
+  }
+
+  function restoreSelection() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY) || 'null');
+      if (!saved || typeof saved !== 'object') return;
+
+      const mapSelect = $('#map-select');
+      const visibleMaps = Array.from(mapSelect.options, option => option.value);
+      const savedMap = visibleMaps.includes(saved.map)
+        && state.config.dataByMapAndSet[saved.map]
+        && state.config.maps[saved.map];
+
+      if (!savedMap) return;
+
+      state.currentMapKey = saved.map;
+      mapSelect.value = saved.map;
+
+      const availableSets = state.config.dataByMapAndSet[saved.map] || {};
+      if (Object.prototype.hasOwnProperty.call(availableSets, saved.set)) {
+        state.currentSetKey = saved.set;
+      }
+    } catch (error) {
+      // Si el almacenamiento del navegador no está disponible, usar los valores por defecto.
+    }
+  }
+
+  function saveSelection() {
+    try {
+      localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({
+        map: state.currentMapKey,
+        set: state.currentSetKey
+      }));
+    } catch (error) {
+      // La aplicación sigue funcionando aunque no se pueda guardar la selección.
+    }
   }
 
   function populateSetOptions() {
@@ -465,13 +506,34 @@ const GeoApp = (() => {
   }
 
 
-  // Nueva función: verificar si un punto está cerca de cualquier solución
   function isNearAnySolution(placed, solutions, tol) {
     // Si solutions es un objeto (punto único), convertir a array
     const solutionArray = Array.isArray(solutions) ? solutions : [solutions];
 
     // Verificar si está cerca de alguno de los puntos de solución
     return solutionArray.some(sol => distancePct(placed, sol) <= tol);
+  }
+
+  function isPointInsideMappedRegion(item, placed) {
+    const isSpainRegionSet = state.currentMapKey === 'iberia'
+      && ['provincias', 'comunidades'].includes(state.currentSetKey);
+    if (!isSpainRegionSet || typeof DOMPoint === 'undefined') return null;
+
+    const mapSvg = state.svgHolder.querySelector('svg');
+    const region = mapSvg?.querySelector(`#${item.id}`);
+    if (!region || typeof region.isPointInFill !== 'function') return null;
+
+    const vb = state.overlay.viewBox.baseVal;
+    const point = new DOMPoint(
+      vb.x + (placed.xPct / 100) * vb.width,
+      vb.y + (placed.yPct / 100) * vb.height
+    );
+
+    try {
+      return region.isPointInFill(point);
+    } catch (error) {
+      return null;
+    }
   }
 
   function checkAnswers() {
@@ -487,7 +549,8 @@ const GeoApp = (() => {
 
       // Soportar tanto solución única como múltiple
       const solutions = Array.isArray(it.solution) ? it.solution : [it.solution];
-      const isCorrect = isNearAnySolution(placed, solutions, tol);
+      const isInsideRegion = isPointInsideMappedRegion(it, placed);
+      const isCorrect = isInsideRegion ?? isNearAnySolution(placed, solutions, tol);
 
       g.classList.toggle('correct', isCorrect);
       g.classList.toggle('wrong', !isCorrect);

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{ CURRENT_LANGUAGE }}" data-theme="{{ current_theme }}">
+<html lang="{{ CURRENT_LANGUAGE }}"
+    data-theme="{{ 'light' if current_theme == 'auto' else current_theme }}"
+    data-theme-mode="{{ current_theme }}">
 
 <head>
     <meta charset="UTF-8">
@@ -8,21 +10,31 @@
 
     <script>
         (function () {
+            var serverMode = '{{ current_theme }}';
+            var mode = null;
+            var validModes = ['auto', 'light', 'dark'];
             try {
-                var serverTheme = '{{ current_theme }}';
-                var t = localStorage.getItem('theme');
-                if (t !== 'light' && t !== 'dark') {
-                    t = serverTheme;
+                mode = localStorage.getItem('theme.mode');
+                if (validModes.indexOf(mode) === -1) {
+                    var oldTheme = localStorage.getItem('theme');
+                    var wasExplicit = localStorage.getItem('theme.explicit') === '1';
+                    mode = wasExplicit && (oldTheme === 'light' || oldTheme === 'dark')
+                        ? oldTheme
+                        : null;
                 }
-                if (t !== 'light' && t !== 'dark') {
-                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                }
-                document.documentElement.dataset.theme = t;
-                var m = document.createElement('meta');
-                m.setAttribute('name', 'color-scheme');
-                m.setAttribute('content', t);
-                document.head.appendChild(m);
-            } catch (e) { /* ignore */ }
+            } catch (e) { /* localStorage may be unavailable */ }
+            if (validModes.indexOf(mode) === -1) {
+                mode = validModes.indexOf(serverMode) !== -1 ? serverMode : 'auto';
+            }
+            var theme = mode === 'auto'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : mode;
+            document.documentElement.dataset.themeMode = mode;
+            document.documentElement.dataset.theme = theme;
+            var m = document.createElement('meta');
+            m.setAttribute('name', 'color-scheme');
+            m.setAttribute('content', theme);
+            document.head.appendChild(m);
         })();
     </script>
 
@@ -90,12 +102,14 @@
                         <button type="button"
                             id="theme-toggle-btn"
                             class="theme-toggle nav-link"
-                            data-dark-title="{{ _('Switch to light mode') }}"
-                            data-light-title="{{ _('Switch to dark mode') }}"
-                            data-dark-aria="{{ _('Switch to light mode') }}"
-                            data-light-aria="{{ _('Switch to dark mode') }}"
-                            title="{{ _('Toggle dark mode') }}"
-                            aria-label="{{ _('Toggle dark mode') }}">
+                            data-next-light-title="{{ _('Switch to light mode') }}"
+                            data-next-dark-title="{{ _('Switch to dark mode') }}"
+                            data-next-auto-title="{{ _('Use system theme') }}"
+                            data-next-light-aria="{{ _('Switch to light mode') }}"
+                            data-next-dark-aria="{{ _('Switch to dark mode') }}"
+                            data-next-auto-aria="{{ _('Use system theme') }}"
+                            title="{{ _('Change theme mode') }}"
+                            aria-label="{{ _('Change theme mode') }}">
                             <span data-theme-icon></span>
                         </button>
                     </li>

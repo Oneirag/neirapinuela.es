@@ -242,20 +242,25 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: src/neirapinuela/templates/base.html:85
-#: src/neirapinuela/templates/base.html:87
+#: src/neirapinuela/templates/base.html:105
+#: src/neirapinuela/templates/base.html:108
 msgid "Switch to light mode"
 msgstr "Switch to light mode"
 
-#: src/neirapinuela/templates/base.html:86
-#: src/neirapinuela/templates/base.html:88
+#: src/neirapinuela/templates/base.html:106
+#: src/neirapinuela/templates/base.html:109
 msgid "Switch to dark mode"
 msgstr "Switch to dark mode"
 
-#: src/neirapinuela/templates/base.html:89
-#: src/neirapinuela/templates/base.html:90
-msgid "Toggle dark mode"
-msgstr "Toggle dark mode"
+#: src/neirapinuela/templates/base.html:107
+#: src/neirapinuela/templates/base.html:110
+msgid "Use system theme"
+msgstr "Use system theme"
+
+#: src/neirapinuela/templates/base.html:111
+#: src/neirapinuela/templates/base.html:112
+msgid "Change theme mode"
+msgstr "Change theme mode"
 
 #: src/neirapinuela/templates/base.html:137
 msgid "Version"
