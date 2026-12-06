@@ -35,7 +35,7 @@ def set_language(language):
 
 @bp.route("/set_theme/<theme>", methods=["POST"])
 def set_theme(theme):
-    if theme in ["light", "dark"]:
+    if theme in ["auto", "light", "dark"]:
         session["theme"] = theme
         if (
             request.accept_mimetypes.best_match(["application/json", "text/html"])

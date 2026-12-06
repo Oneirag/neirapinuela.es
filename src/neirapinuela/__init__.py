@@ -180,8 +180,8 @@ def create_app(config_class=Config):
         from .config import SOPAS_CATEGORIES, SOPAS_DEFAULTS
 
         theme = session.get("theme")
-        if theme not in ("light", "dark"):
-            theme = "light"
+        if theme not in ("auto", "light", "dark"):
+            theme = "auto"
         return {
             "LANGUAGES": current_app.config["LANGUAGES"],
             "CURRENT_LANGUAGE": str(get_locale()),

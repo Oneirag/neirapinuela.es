@@ -260,20 +260,25 @@ msgstr "Cerrar sesión"
 msgid "Login"
 msgstr "Iniciar sesión"
 
-#: src/neirapinuela/templates/base.html:85
-#: src/neirapinuela/templates/base.html:87
+#: src/neirapinuela/templates/base.html:105
+#: src/neirapinuela/templates/base.html:108
 msgid "Switch to light mode"
 msgstr "Cambiar a modo claro"
 
-#: src/neirapinuela/templates/base.html:86
-#: src/neirapinuela/templates/base.html:88
+#: src/neirapinuela/templates/base.html:106
+#: src/neirapinuela/templates/base.html:109
 msgid "Switch to dark mode"
 msgstr "Cambiar a modo oscuro"
 
-#: src/neirapinuela/templates/base.html:89
-#: src/neirapinuela/templates/base.html:90
-msgid "Toggle dark mode"
-msgstr "Cambiar modo oscuro"
+#: src/neirapinuela/templates/base.html:107
+#: src/neirapinuela/templates/base.html:110
+msgid "Use system theme"
+msgstr "Usar el tema del sistema"
+
+#: src/neirapinuela/templates/base.html:111
+#: src/neirapinuela/templates/base.html:112
+msgid "Change theme mode"
+msgstr "Cambiar modo de tema"
 
 #: src/neirapinuela/templates/base.html:137
 msgid "Version"
