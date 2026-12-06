@@ -1,10 +1,10 @@
 services:
   neirapinuela.es:
-    image: neirapinuela-app:${APP_VERSION:-4.0.1}
+    image: neirapinuela-app:${APP_VERSION:-4.0.2}
     build:
       context: .
       args:
-        APP_VERSION: ${APP_VERSION:-4.0.1}
+        APP_VERSION: ${APP_VERSION:-4.0.2}
     restart: unless-stopped
     init: true
     security_opt:

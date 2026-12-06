@@ -91,9 +91,9 @@ gunicorn -c gunicorn_config.py 'neirapinuela:create_app()'
 gunicorn -c gunicorn_config.py src.neirapinuela.wsgi:app
 ```
 
-### Docker Compose
+### Docker Compose con Docker
 
-Genera una clave secreta y arranca la aplicación:
+Desde la raíz del repositorio, define una clave secreta y arranca la aplicación:
 
 ```bash
 export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
@@ -101,11 +101,24 @@ docker compose up --build -d
 docker compose logs -f neirapinuela.es
 ```
 
-Compose expone la aplicación en `127.0.0.1:8000`, lista para usar detrás de un
-proxy inverso. La base de datos SQLite se guarda en el volumen `app_instance` y
-se conserva al ejecutar `docker compose down`. Para configurar el inicio de
-sesión OIDC, define también `AUTH_OIDC_CLIENT_ID`, `AUTH_OIDC_CLIENT_SECRET` y,
-si corresponde, `AUTH_OIDC_ISSUER` en el entorno o en un archivo `.env`.
+### Podman Compose
+
+Con Podman y `podman-compose` instalados, usa la misma clave secreta:
+
+```bash
+export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+podman-compose up --build -d
+podman-compose logs -f neirapinuela.es
+```
+
+En ambos casos, la aplicación queda disponible en `127.0.0.1:8000`, lista para
+usarse detrás de un proxy inverso. La base de datos SQLite se guarda en el
+volumen `app_instance`. Para detener el servicio sin borrar los datos, usa
+`docker compose down` o `podman-compose down` **sin** la opción `-v`.
+
+Para configurar el inicio de sesión OIDC, define también
+`AUTH_OIDC_CLIENT_ID`, `AUTH_OIDC_CLIENT_SECRET` y, si corresponde,
+`AUTH_OIDC_ISSUER` en el entorno o en un archivo `.env`.
 
 ## CLI de Administración
 
