@@ -40,7 +40,9 @@ const GeoApp = (() => {
     state.mapContentEl = $('#map-content');
     state.svgHolder = $('#svg-holder');
     state.itemsListEl = $('#items-list');
+    state.deleteMarkerTarget = $('#delete-marker-target');
     state.solutionButtonDefaultText = $('#btn-show-sol').textContent;
+    $('#delete-marker-hint').hidden = state.inputMode !== 'drag';
 
     // UI listeners
     $('#map-select').addEventListener('change', (e) => {
@@ -56,6 +58,7 @@ const GeoApp = (() => {
     });
     $('#interaction-mode').addEventListener('change', (e) => {
       state.inputMode = e.target.value;
+      $('#delete-marker-hint').hidden = state.inputMode !== 'drag';
       clearPlaced();
       state.selectedItemId = null;
       state.markersLayer.innerHTML = '';
@@ -239,6 +242,7 @@ const GeoApp = (() => {
     state.markersLayer.innerHTML = '';
     state.linksLayer.innerHTML = '';
     state.solutionsLayer.innerHTML = '';
+    setDeleteTargetState(false);
     state.questionMarkers = {};
     state.focusedQuestionId = null;
     state.typingSolutionsSnapshot = null;
@@ -438,11 +442,13 @@ const GeoApp = (() => {
     state.stageEl.addEventListener('drop', (ev) => {
       ev.preventDefault();
       if (state.inputMode !== 'drag') return;
+      if (ev.target.closest?.('.zoom-controls')) return;
       const dt = ev.dataTransfer.getData('text/plain');
       if (!dt) return;
       const { id, num } = JSON.parse(dt);
 
       const pt = clientToSvg(ev.clientX, ev.clientY);
+      if (!isSvgPointOnMap(pt.x, pt.y)) return;
       const vb = state.overlay.viewBox.baseVal;
       const xPct = ((pt.x - vb.x) / vb.width) * 100;
       const yPct = ((pt.y - vb.y) / vb.height) * 100;
@@ -453,12 +459,14 @@ const GeoApp = (() => {
     // Click para colocar elemento seleccionado (Touch support)
     state.stageEl.addEventListener('click', (ev) => {
       // Si estamos arrastrando el mapa o un marcador, no colocar
-      if (state.isInteracting || state.inputMode !== 'drag') return;
+      if (state.isInteracting || state.inputMode !== 'drag'
+        || ev.target.closest?.('.zoom-controls')) return;
 
       if (state.selectedItemId) {
         const item = state.items.find(it => it.id === state.selectedItemId);
         if (item) {
           const pt = clientToSvg(ev.clientX, ev.clientY);
+          if (!isSvgPointOnMap(pt.x, pt.y)) return;
           const vb = state.overlay.viewBox.baseVal;
           const xPct = ((pt.x - vb.x) / vb.width) * 100;
           const yPct = ((pt.y - vb.y) / vb.height) * 100;
@@ -506,19 +514,33 @@ const GeoApp = (() => {
     // Permitir mover el marcador con arrastrar simple
     let dragging = false;
     let offset = { x: 0, y: 0 };
+    let startPosition = { x: 0, y: 0 };
 
     const onPointerDown = (e) => {
+      e.preventDefault();
       dragging = true;
+      startPosition = {
+        x: parseFloat(circle.getAttribute('cx')),
+        y: parseFloat(circle.getAttribute('cy'))
+      };
       const pt = clientToSvg(e.clientX, e.clientY);
-      offset.x = pt.x - parseFloat(circle.getAttribute('cx'));
-      offset.y = pt.y - parseFloat(circle.getAttribute('cy'));
+      offset.x = pt.x - startPosition.x;
+      offset.y = pt.y - startPosition.y;
       g.setPointerCapture(e.pointerId);
     };
     const onPointerMove = (e) => {
       if (!dragging) return;
+      const overItemsList = isPointInsideElement(e.clientX, e.clientY, state.itemsListEl);
+      setDeleteTargetState(true, overItemsList);
+      if (overItemsList || !isPointInsideElement(e.clientX, e.clientY, state.stageEl)) return;
+
       const pt = clientToSvg(e.clientX, e.clientY);
-      const nx = pt.x - offset.x;
-      const ny = pt.y - offset.y;
+      if (!isSvgPointOnMap(pt.x, pt.y)) return;
+
+      const vb = state.overlay.viewBox.baseVal;
+      const radius = parseFloat(circle.getAttribute('r')) || 0;
+      const nx = Math.max(vb.x + radius, Math.min(vb.x + vb.width - radius, pt.x - offset.x));
+      const ny = Math.max(vb.y + radius, Math.min(vb.y + vb.height - radius, pt.y - offset.y));
       circle.setAttribute('cx', nx);
       circle.setAttribute('cy', ny);
       text.setAttribute('x', nx);
@@ -527,6 +549,13 @@ const GeoApp = (() => {
     const onPointerUp = (e) => {
       if (!dragging) return;
       dragging = false;
+      const overItemsList = isPointInsideElement(e.clientX, e.clientY, state.itemsListEl);
+      setDeleteTargetState(false);
+      if (overItemsList) {
+        removePlacedMarker(id);
+        return;
+      }
+
       // CAMBIO: Actualizar % considerando el offset del viewBox
       const vb = state.overlay.viewBox.baseVal;
       const nx = parseFloat(circle.getAttribute('cx'));
@@ -537,10 +566,19 @@ const GeoApp = (() => {
       // Limpiar estilo previo
       g.classList.remove('correct', 'wrong');
     };
+    const onPointerCancel = () => {
+      dragging = false;
+      setDeleteTargetState(false);
+      circle.setAttribute('cx', startPosition.x);
+      circle.setAttribute('cy', startPosition.y);
+      text.setAttribute('x', startPosition.x);
+      text.setAttribute('y', startPosition.y + 1);
+    };
 
     g.addEventListener('pointerdown', onPointerDown);
     g.addEventListener('pointermove', onPointerMove);
     g.addEventListener('pointerup', onPointerUp);
+    g.addEventListener('pointercancel', onPointerCancel);
 
     state.markersLayer.appendChild(g);
     state.placed[id] = { xPct, yPct, markerEl: g };
@@ -548,6 +586,40 @@ const GeoApp = (() => {
     // Marcar etiqueta como colocada
     const lab = state.itemsListEl.querySelector(`.draggable-label[data-id="${id}"]`);
     if (lab) lab.classList.add('placed');
+  }
+
+  function removePlacedMarker(id) {
+    const placed = state.placed[id];
+    if (!placed) return;
+
+    placed.markerEl?.remove();
+    delete state.placed[id];
+
+    const label = state.itemsListEl.querySelector(`.draggable-label[data-id="${id}"]`);
+    label?.classList.remove('placed', 'selected');
+    if (state.selectedItemId === id) state.selectedItemId = null;
+
+    state.linksLayer.innerHTML = '';
+    $$('#markers .marker').forEach(marker => marker.classList.remove('correct', 'wrong'));
+    state.score.correct = 0;
+    $('#score-correct').textContent = '0';
+  }
+
+  function isPointInsideElement(clientX, clientY, element) {
+    const rect = element.getBoundingClientRect();
+    return clientX >= rect.left && clientX <= rect.right
+      && clientY >= rect.top && clientY <= rect.bottom;
+  }
+
+  function isSvgPointOnMap(x, y) {
+    const vb = state.overlay.viewBox.baseVal;
+    return x >= vb.x && x <= vb.x + vb.width
+      && y >= vb.y && y <= vb.y + vb.height;
+  }
+
+  function setDeleteTargetState(visible, over = false) {
+    state.deleteMarkerTarget.classList.toggle('visible', visible);
+    state.deleteMarkerTarget.classList.toggle('over', visible && over);
   }
 
   function clientToSvg(clientX, clientY) {
@@ -597,6 +669,7 @@ const GeoApp = (() => {
     state.typingSolutionsSnapshot = null;
     $('#btn-show-sol').textContent = state.solutionButtonDefaultText;
     $('#btn-check').disabled = false;
+    setDeleteTargetState(false);
     Object.values(state.placed).forEach(p => p.markerEl?.remove());
     state.placed = {};
     state.selectedItemId = null;
@@ -850,6 +923,7 @@ const GeoApp = (() => {
 
     // Mouse Wheel Zoom
     state.stageEl.addEventListener('wheel', (e) => {
+      if (e.target.closest?.('.zoom-controls')) return;
       e.preventDefault();
       const rect = state.stageEl.getBoundingClientRect();
       const dx = e.clientX - rect.left;
@@ -877,8 +951,8 @@ const GeoApp = (() => {
     let startTrans = { x: 0, y: 0 };
 
     state.stageEl.addEventListener('pointerdown', (e) => {
-      // Avoid panning when dragging a marker or label
-      if (e.target.closest('.draggable-label') || e.target.closest('.marker')) return;
+      // Avoid capturing pointer events from controls, labels, and markers.
+      if (e.target.closest?.('.zoom-controls, button, select, input, .draggable-label, .marker')) return;
 
       isPanning = true;
       state.isInteracting = false; // Reset interaction flag
@@ -937,6 +1011,7 @@ const GeoApp = (() => {
     let multiPointMode = [];
 
     state.stageEl.addEventListener('click', (e) => {
+      if (e.target.closest?.('.zoom-controls')) return;
       if (!e.shiftKey) return;
 
       const pt = clientToSvg(e.clientX, e.clientY);

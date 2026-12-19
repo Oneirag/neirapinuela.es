@@ -514,6 +514,18 @@ msgstr "Clear markers"
 msgid "Elementos"
 msgstr "Items"
 
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Arrastra aquí un marcador del mapa para quitarlo"
+msgstr "Drag a map marker here to remove it"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Papelera"
+msgstr "Trash"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Suelta aquí para quitarlo"
+msgstr "Drop here to remove"
+
 #: src/neirapinuela/templates/apps/geografia.html:288
 msgid "Punto añadido"
 msgstr "Point added"
