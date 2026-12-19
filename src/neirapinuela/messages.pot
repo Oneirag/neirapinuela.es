@@ -335,6 +335,10 @@ msgstr ""
 msgid "Welcome to our family website"
 msgstr ""
 
+#: templates/index.html:11
+msgid "Explore our apps"
+msgstr ""
+
 #: templates/index.html:17
 msgid "Meet the Neira Pinuela family"
 msgstr ""

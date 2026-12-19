@@ -107,6 +107,15 @@
     margin-left: .5rem;
   }
 
+  .typing-row .draggable-label {
+    cursor: default;
+    flex: 0 0 25px;
+  }
+
+  .typing-answer {
+    min-width: 0;
+  }
+
   .placed {
     opacity: .6;
   }
@@ -135,6 +144,17 @@
 
   .marker.wrong circle {
     fill: #dc3545;
+  }
+
+  .marker.question-marker.focused circle {
+    fill: #ffc107;
+    stroke: #212529;
+    stroke-width: 4;
+  }
+
+  .marker.question-marker.focused text {
+    fill: #212529;
+    font-weight: 900;
   }
 
   .solution circle {
@@ -245,10 +265,12 @@
               <!-- Puedes añadir más conjuntos: rios, cordilleras, etc. -->
             </select>
 
-            <div class="form-check mt-2">
-              <input class="form-check-input" type="checkbox" id="toggle-names">
-              <label class="form-check-label" for="toggle-names">{{_('Ocultar nombres')}}</label>
-            </div>
+            <label class="form-label mt-2" for="interaction-mode">{{_('Modo de respuesta')}}</label>
+            <select id="interaction-mode" class="form-select form-select-sm">
+              <option value="drag">{{_('Arrastrar')}}</option>
+              <option value="typing">{{_('Escribir')}}</option>
+            </select>
+
           </div>
 
           <hr>
@@ -283,11 +305,13 @@
   <!--<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-K8Fek0p9DhfY9W+uR3i2JxEG9y5o0dQ+QxnsJ9fKqI6v8c1Fq5f7Qq2jJ8p8h7nJ"Loaded', () => {
   -->
   <script>
-    window.currentLanguage = "{{ session.get('language', 'es') }}";
+    window.currentLanguage = "{{ CURRENT_LANGUAGE }}";
     window.translations = {
       pointAdded: "{{ _('Punto añadido') }}",
       total: "{{ _('Total') }}",
-      copied: "{{ _('Copiado') }}"
+      copied: "{{ _('Copiado') }}",
+      typeAnswer: "{{ _('Escribe el nombre') }}",
+      returnToExercise: "{{ _('Volver al ejercicio') }}"
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -297,7 +321,11 @@
             provincias: "{{ url_for('static', filename='maps/spain_provincias.svg') }}",
             comunidades: "{{ url_for('static', filename='maps/spain_comunidades.svg') }}"
           },
-          europe: "{{ url_for('static', filename='maps/europe.svg') }}",
+          europe: {
+            puntos: "{{ url_for('static', filename='maps/europe.svg') }}",
+            countries: "{{ url_for('static', filename='maps/europe_countries.svg') }}",
+            capitals: "{{ url_for('static', filename='maps/europe_countries.svg') }}"
+          },
           africa: "{{ url_for('static', filename='maps/africa.jpg') }}",
           north_america: "{{ url_for('static', filename='maps/north_america.jpg') }}",
           south_america: "{{ url_for('static', filename='maps/south_america.jpg') }}",
@@ -310,7 +338,9 @@
             comunidades: "{{ url_for('static', filename='data/spain_comunidades_puntos.json') }}"
           },
           europe: {
-            puntos: "{{ url_for('static', filename='data/europe_puntos.json') }}"
+            puntos: "{{ url_for('static', filename='data/europe_puntos.json') }}",
+            countries: "{{ url_for('static', filename='data/europe_countries.json') }}",
+            capitals: "{{ url_for('static', filename='data/europe_capitals.json') }}"
           },
           africa: {
             puntos: "{{ url_for('static', filename='data/africa_puntos.json') }}"
@@ -333,7 +363,11 @@
             provincias: "Provincias · 5.º Primaria",
             comunidades: "Comunidades autónomas · 5.º Primaria"
           },
-          europe: { puntos: "1.º ESO" },
+          europe: {
+            puntos: "{{ _('Geografía - 1º ESO') }}",
+            countries: "{{ _('Países - 5º Primaria') }}",
+            capitals: "{{ _('Capitales - 5º Primaria') }}"
+          },
           africa: { puntos: "1.º ESO" },
           north_america: { puntos: "1.º ESO" },
           south_america: { puntos: "1.º ESO" },

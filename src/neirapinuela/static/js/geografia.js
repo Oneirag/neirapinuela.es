@@ -18,8 +18,12 @@ const GeoApp = (() => {
     svgHolder: null,
     itemsListEl: null,
     score: { correct: 0, total: 0 },
-    showNames: true,
     selectedItemId: null,
+    inputMode: 'drag',
+    questionMarkers: {},
+    focusedQuestionId: null,
+    typingSolutionsSnapshot: null,
+    solutionButtonDefaultText: '',
     transform: { k: 1, x: 0, y: 0 } // Zoom/Pan state
   };
 
@@ -36,6 +40,7 @@ const GeoApp = (() => {
     state.mapContentEl = $('#map-content');
     state.svgHolder = $('#svg-holder');
     state.itemsListEl = $('#items-list');
+    state.solutionButtonDefaultText = $('#btn-show-sol').textContent;
 
     // UI listeners
     $('#map-select').addEventListener('change', (e) => {
@@ -49,8 +54,15 @@ const GeoApp = (() => {
       saveSelection();
       loadMapAndData();
     });
-    $('#toggle-names').addEventListener('change', (e) => {
-      state.showNames = !e.target.checked;
+    $('#interaction-mode').addEventListener('change', (e) => {
+      state.inputMode = e.target.value;
+      clearPlaced();
+      state.selectedItemId = null;
+      state.markersLayer.innerHTML = '';
+      state.solutionsLayer.innerHTML = '';
+      state.questionMarkers = {};
+      state.focusedQuestionId = null;
+      solutionsVisible = false;
       renderItems();
     });
     $('#btn-reset').addEventListener('click', resetAll);
@@ -227,6 +239,11 @@ const GeoApp = (() => {
     state.markersLayer.innerHTML = '';
     state.linksLayer.innerHTML = '';
     state.solutionsLayer.innerHTML = '';
+    state.questionMarkers = {};
+    state.focusedQuestionId = null;
+    state.typingSolutionsSnapshot = null;
+    $('#btn-show-sol').textContent = state.solutionButtonDefaultText;
+    $('#btn-check').disabled = false;
     state.placed = {};
     state.selectedItemId = null;
     solutionsVisible = false;
@@ -242,6 +259,31 @@ const GeoApp = (() => {
     state.items.forEach((it, idx) => {
       const num = it.num ?? (idx + 1);
       it.num = num;
+
+      if (state.inputMode === 'typing') {
+        const row = document.createElement('div');
+        row.className = 'typing-row d-flex align-items-center mb-2';
+
+        const number = document.createElement('span');
+        number.className = 'draggable-label me-2';
+        number.textContent = num;
+        number.setAttribute('aria-hidden', 'true');
+
+      const answer = document.createElement('input');
+        answer.type = 'text';
+        answer.className = 'form-control form-control-sm typing-answer';
+        answer.dataset.answerId = it.id;
+        answer.placeholder = window.translations.typeAnswer;
+        answer.autocomplete = 'off';
+        answer.setAttribute('aria-label', `${window.translations.typeAnswer} ${num}`);
+        answer.addEventListener('focus', () => setQuestionMarkerFocus(it.id, true));
+        answer.addEventListener('blur', () => setQuestionMarkerFocus(it.id, false));
+
+        row.append(number, answer);
+        state.itemsListEl.appendChild(row);
+        return;
+      }
+
       // Etiqueta arrastrable
       const label = document.createElement('div');
       label.className = 'draggable-label';
@@ -267,8 +309,6 @@ const GeoApp = (() => {
       }
 
       name.textContent = displayName;
-      name.style.display = state.showNames ? '' : 'none';
-
       wrap.appendChild(name);
       state.itemsListEl.appendChild(wrap);
 
@@ -317,6 +357,77 @@ const GeoApp = (() => {
         setTimeout(() => dragImg.remove(), 0);
       });
     });
+
+    if (state.inputMode === 'typing') renderQuestionMarkers();
+  }
+
+  function renderQuestionMarkers() {
+    state.markersLayer.innerHTML = '';
+    state.questionMarkers = {};
+    state.focusedQuestionId = null;
+    const vb = state.overlay.viewBox.baseVal;
+
+    state.items.forEach((it) => {
+      const solution = Array.isArray(it.solution) ? it.solution[0] : it.solution;
+      if (!solution) return;
+
+      const x = vb.x + (solution.xPct / 100) * vb.width;
+      const y = vb.y + (solution.yPct / 100) * vb.height;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.classList.add('marker', 'question-marker');
+      g.dataset.id = it.id;
+      g.style.pointerEvents = 'none';
+
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', x);
+      circle.setAttribute('cy', y);
+      const compact = state.items.length > 20;
+      const baseRadius = compact ? 13 : 20;
+      circle.setAttribute('r', baseRadius);
+      g.dataset.baseRadius = baseRadius;
+
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', x);
+      text.setAttribute('y', y + 1);
+      const baseFontSize = compact ? 13 : 22;
+      text.style.fontSize = `${baseFontSize}px`;
+      g.dataset.baseFontSize = baseFontSize;
+      text.textContent = it.num ?? '?';
+
+      g.append(circle, text);
+      state.markersLayer.appendChild(g);
+      state.questionMarkers[it.id] = g;
+    });
+  }
+
+  function setQuestionMarkerFocus(id, focused) {
+    const marker = state.questionMarkers[id];
+    if (!marker) return;
+
+    if (focused) {
+      if (state.focusedQuestionId && state.focusedQuestionId !== id) {
+        resetQuestionMarker(state.focusedQuestionId);
+      }
+
+      state.focusedQuestionId = id;
+      marker.classList.add('focused');
+      marker.querySelector('circle').setAttribute('r', state.items.length > 20 ? 22 : 30);
+      marker.querySelector('text').style.fontSize = '26px';
+      state.markersLayer.appendChild(marker);
+      return;
+    }
+
+    if (state.focusedQuestionId === id) resetQuestionMarker(id);
+  }
+
+  function resetQuestionMarker(id) {
+    const marker = state.questionMarkers[id];
+    if (!marker) return;
+
+    marker.classList.remove('focused');
+    marker.querySelector('circle').setAttribute('r', marker.dataset.baseRadius);
+    marker.querySelector('text').style.fontSize = `${marker.dataset.baseFontSize}px`;
+    if (state.focusedQuestionId === id) state.focusedQuestionId = null;
   }
 
   function setupDragAndDrop() {
@@ -326,6 +437,7 @@ const GeoApp = (() => {
     });
     state.stageEl.addEventListener('drop', (ev) => {
       ev.preventDefault();
+      if (state.inputMode !== 'drag') return;
       const dt = ev.dataTransfer.getData('text/plain');
       if (!dt) return;
       const { id, num } = JSON.parse(dt);
@@ -341,7 +453,7 @@ const GeoApp = (() => {
     // Click para colocar elemento seleccionado (Touch support)
     state.stageEl.addEventListener('click', (ev) => {
       // Si estamos arrastrando el mapa o un marcador, no colocar
-      if (state.isInteracting) return;
+      if (state.isInteracting || state.inputMode !== 'drag') return;
 
       if (state.selectedItemId) {
         const item = state.items.find(it => it.id === state.selectedItemId);
@@ -482,9 +594,18 @@ const GeoApp = (() => {
   }
 
   function clearPlaced() {
+    state.typingSolutionsSnapshot = null;
+    $('#btn-show-sol').textContent = state.solutionButtonDefaultText;
+    $('#btn-check').disabled = false;
     Object.values(state.placed).forEach(p => p.markerEl?.remove());
     state.placed = {};
+    state.selectedItemId = null;
     state.linksLayer.innerHTML = '';
+    $$('#items-list .typing-answer').forEach(input => {
+      input.value = '';
+      input.readOnly = false;
+      input.classList.remove('is-valid', 'is-invalid');
+    });
     $$('#items-list .draggable-label').forEach(el => el.classList.remove('placed'));
     $$('#markers .marker').forEach(el => el.classList.remove('correct', 'wrong'));
     state.score.correct = 0;
@@ -515,9 +636,10 @@ const GeoApp = (() => {
   }
 
   function isPointInsideMappedRegion(item, placed) {
-    const isSpainRegionSet = state.currentMapKey === 'iberia'
-      && ['provincias', 'comunidades'].includes(state.currentSetKey);
-    if (!isSpainRegionSet || typeof DOMPoint === 'undefined') return null;
+    const isMappedRegionSet = (state.currentMapKey === 'iberia'
+      && ['provincias', 'comunidades'].includes(state.currentSetKey))
+      || (state.currentMapKey === 'europe' && state.currentSetKey === 'countries');
+    if (!isMappedRegionSet || typeof DOMPoint === 'undefined') return null;
 
     const mapSvg = state.svgHolder.querySelector('svg');
     const region = mapSvg?.querySelector(`#${item.id}`);
@@ -539,6 +661,24 @@ const GeoApp = (() => {
   function checkAnswers() {
     let correct = 0;
     state.linksLayer.innerHTML = '';
+
+    if (state.inputMode === 'typing') {
+      state.items.forEach((it) => {
+        const input = state.itemsListEl.querySelector(`[data-answer-id="${it.id}"]`);
+        const expectedName = getItemName(it);
+        const isCorrect = Boolean(input) && input.value === expectedName;
+
+        input?.classList.toggle('is-valid', isCorrect);
+        input?.classList.toggle('is-invalid', !isCorrect);
+        state.questionMarkers[it.id]?.classList.toggle('correct', isCorrect);
+        state.questionMarkers[it.id]?.classList.toggle('wrong', !isCorrect);
+        if (isCorrect) correct++;
+      });
+
+      state.score.correct = correct;
+      $('#score-correct').textContent = String(correct);
+      return;
+    }
 
     state.items.forEach(it => {
       const placed = state.placed[it.id];
@@ -577,7 +717,18 @@ const GeoApp = (() => {
     $('#score-correct').textContent = String(correct);
   }
 
+  function getItemName(item) {
+    if (typeof item.name !== 'object' || item.name === null) return item.name || '';
+    const lang = window.currentLanguage || 'es';
+    return item.name[lang] || item.name.es || '';
+  }
+
   function toggleSolutions() {
+    if (state.inputMode === 'typing') {
+      toggleTypingSolutions();
+      return;
+    }
+
     solutionsVisible = !solutionsVisible;
     state.solutionsLayer.innerHTML = '';
     if (!solutionsVisible) return;
@@ -614,6 +765,67 @@ const GeoApp = (() => {
         state.solutionsLayer.appendChild(g);
       });
     });
+  }
+
+  function toggleTypingSolutions() {
+    if (state.typingSolutionsSnapshot) {
+      state.typingSolutionsSnapshot.answers.forEach((savedAnswer) => {
+        const input = state.itemsListEl.querySelector(`[data-answer-id="${savedAnswer.id}"]`);
+        if (input) {
+          input.value = savedAnswer.value;
+          input.className = savedAnswer.className;
+          input.readOnly = savedAnswer.readOnly;
+        }
+
+        const marker = state.questionMarkers[savedAnswer.id];
+        if (marker) marker.setAttribute('class', savedAnswer.markerClass);
+      });
+
+      state.score.correct = state.typingSolutionsSnapshot.scoreCorrect;
+      $('#score-correct').textContent = state.typingSolutionsSnapshot.scoreText;
+      $('#btn-check').disabled = state.typingSolutionsSnapshot.checkDisabled;
+      state.focusedQuestionId = state.typingSolutionsSnapshot.focusedQuestionId;
+      state.typingSolutionsSnapshot = null;
+      $('#btn-show-sol').textContent = state.solutionButtonDefaultText;
+      return;
+    }
+
+    state.typingSolutionsSnapshot = {
+      answers: state.items.map((item) => {
+        const input = state.itemsListEl.querySelector(`[data-answer-id="${item.id}"]`);
+        const marker = state.questionMarkers[item.id];
+
+        return {
+          id: item.id,
+          value: input?.value ?? '',
+          className: input?.className ?? '',
+          readOnly: input?.readOnly ?? false,
+          markerClass: marker?.getAttribute('class') ?? 'marker question-marker'
+        };
+      }),
+      scoreCorrect: state.score.correct,
+      scoreText: $('#score-correct').textContent,
+      checkDisabled: $('#btn-check').disabled,
+      focusedQuestionId: state.focusedQuestionId
+    };
+
+    state.items.forEach((item) => {
+      const input = state.itemsListEl.querySelector(`[data-answer-id="${item.id}"]`);
+      if (!input) return;
+
+      const isCorrect = input.value === getItemName(item);
+      if (!isCorrect) input.value = getItemName(item);
+      input.classList.remove('is-invalid');
+      input.classList.add('is-valid');
+      input.readOnly = true;
+
+      const marker = state.questionMarkers[item.id];
+      marker?.classList.remove('wrong');
+      marker?.classList.add('correct');
+    });
+
+    $('#btn-show-sol').textContent = window.translations.returnToExercise;
+    $('#btn-check').disabled = true;
   }
 
   let solutionsVisible = false;
