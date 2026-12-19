@@ -1,0 +1,398 @@
+{
+  "map": "europe",
+  "set": "capitals",
+  "items": [
+    {
+      "id": "de",
+      "num": 1,
+      "name": {
+        "es": "Berlín",
+        "en": "Berlin"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 51.419,
+        "yPct": 51.427
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "at",
+      "num": 2,
+      "name": {
+        "es": "Viena",
+        "en": "Vienna"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 56.19,
+        "yPct": 62.334
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "bg",
+      "num": 3,
+      "name": {
+        "es": "Sofía",
+        "en": "Sofia"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 69.449,
+        "yPct": 75.471
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "be",
+      "num": 4,
+      "name": {
+        "es": "Bruselas",
+        "en": "Brussels"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 36.939,
+        "yPct": 54.453
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "cy",
+      "num": 5,
+      "name": {
+        "es": "Nicosia",
+        "en": "Nicosia"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 92.77,
+        "yPct": 90.873
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "hr",
+      "num": 6,
+      "name": {
+        "es": "Zagreb",
+        "en": "Zagreb"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 55.61,
+        "yPct": 68.407
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "dk",
+      "num": 7,
+      "name": {
+        "es": "Copenhague",
+        "en": "Copenhagen"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 50.395,
+        "yPct": 43.405
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "sk",
+      "num": 8,
+      "name": {
+        "es": "Bratislava",
+        "en": "Bratislava"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 57.431,
+        "yPct": 62.456
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "si",
+      "num": 9,
+      "name": {
+        "es": "Liubliana",
+        "en": "Ljubljana"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 53.004,
+        "yPct": 67.802
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "es",
+      "num": 10,
+      "name": {
+        "es": "Madrid",
+        "en": "Madrid"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 17.704,
+        "yPct": 77.585
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ee",
+      "num": 11,
+      "name": {
+        "es": "Tallin",
+        "en": "Tallinn"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 66.526,
+        "yPct": 33.048
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "fi",
+      "num": 12,
+      "name": {
+        "es": "Helsinki",
+        "en": "Helsinki"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 66.513,
+        "yPct": 31.155
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "fr",
+      "num": 13,
+      "name": {
+        "es": "París",
+        "en": "Paris"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 32.929,
+        "yPct": 58.919
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "gr",
+      "num": 14,
+      "name": {
+        "es": "Atenas",
+        "en": "Athens"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 71.631,
+        "yPct": 87.407
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "hu",
+      "num": 15,
+      "name": {
+        "es": "Budapest",
+        "en": "Budapest"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 60.781,
+        "yPct": 63.965
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ie",
+      "num": 16,
+      "name": {
+        "es": "Dublín",
+        "en": "Dublin"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 22.204,
+        "yPct": 44.768
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "it",
+      "num": 17,
+      "name": {
+        "es": "Roma",
+        "en": "Rome"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 49.11,
+        "yPct": 78.299
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "lv",
+      "num": 18,
+      "name": {
+        "es": "Riga",
+        "en": "Riga"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 66.469,
+        "yPct": 39.45
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "lt",
+      "num": 19,
+      "name": {
+        "es": "Vilna",
+        "en": "Vilnius"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 68.88,
+        "yPct": 44.924
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "lu",
+      "num": 20,
+      "name": {
+        "es": "Luxemburgo",
+        "en": "Luxembourg"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 39.377,
+        "yPct": 57.935
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "mt",
+      "num": 21,
+      "name": {
+        "es": "La Valeta",
+        "en": "Valletta"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 52.847,
+        "yPct": 93.868
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "nl",
+      "num": 22,
+      "name": {
+        "es": "Ámsterdam",
+        "en": "Amsterdam"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 38.334,
+        "yPct": 50.776
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "pl",
+      "num": 23,
+      "name": {
+        "es": "Varsovia",
+        "en": "Warsaw"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 63.174,
+        "yPct": 51.809
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "pt",
+      "num": 24,
+      "name": {
+        "es": "Lisboa",
+        "en": "Lisbon"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 6.126,
+        "yPct": 78.68
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "gb",
+      "num": 25,
+      "name": {
+        "es": "Londres",
+        "en": "London"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 30.238,
+        "yPct": 51.587
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "cz",
+      "num": 26,
+      "name": {
+        "es": "Praga",
+        "en": "Prague"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 52.961,
+        "yPct": 57.63
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ro",
+      "num": 27,
+      "name": {
+        "es": "Bucarest",
+        "en": "Bucharest"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 73.96,
+        "yPct": 70.433
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "se",
+      "num": 28,
+      "name": {
+        "es": "Estocolmo",
+        "en": "Stockholm"
+      },
+      "type": "capital",
+      "solution": {
+        "xPct": 57.876,
+        "yPct": 34.076
+      },
+      "tol": 3.0
+    }
+  ]
+}

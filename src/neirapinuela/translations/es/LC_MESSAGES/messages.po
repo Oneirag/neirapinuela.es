@@ -304,6 +304,10 @@ msgstr "Conoce a los miembros de nuestra familia"
 msgid "Welcome to our family website"
 msgstr "Bienvenidos a nuestro sitio web familiar"
 
+#: src/neirapinuela/templates/index.html:11
+msgid "Explore our apps"
+msgstr "Explora nuestras aplicaciones"
+
 #: src/neirapinuela/templates/index.html:18
 msgid "Meet the Neira Pinuela family"
 msgstr "Conoce a la familia Neira Pinuela"
@@ -516,10 +520,6 @@ msgstr "Asia"
 msgid "Conjunto"
 msgstr ""
 
-#: src/neirapinuela/templates/apps/geografia.html:250
-msgid "Ocultar nombres"
-msgstr ""
-
 #: src/neirapinuela/templates/apps/geografia.html:259
 msgid "Aciertos:"
 msgstr ""
@@ -544,6 +544,38 @@ msgstr ""
 #: src/neirapinuela/templates/apps/geografia.html:290
 msgid "Copiado"
 msgstr ""
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Modo de respuesta"
+msgstr "Modo de respuesta"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Arrastrar"
+msgstr "Arrastrar"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Escribir"
+msgstr "Escribir"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Escribe el nombre"
+msgstr "Escribe el nombre"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Volver al ejercicio"
+msgstr "Volver al ejercicio"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Geografía - 1º ESO"
+msgstr "Geografía - 1º ESO"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Países - 5º Primaria"
+msgstr "Países - 5º Primaria"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Capitales - 5º Primaria"
+msgstr "Capitales - 5º Primaria"
 
 #: src/neirapinuela/templates/apps/index.html:9
 msgid "Our collection of family applications"

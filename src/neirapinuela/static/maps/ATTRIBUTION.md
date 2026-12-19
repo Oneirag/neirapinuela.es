@@ -7,6 +7,12 @@ adapted from Natural Earth’s 1:50m Admin 0 Countries dataset:
 https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/
 Natural Earth data is public domain.
 
+The Europe countries map is generated from Natural Earth’s 1:50m Admin 0
+Countries GeoJSON, available at:
+https://github.com/nvkelso/natural-earth-vector
+Its Lambert Conformal Conic projection is centered on Europe to preserve the
+countries’ relative proportions.
+
 The source project is distributed under the MIT License:
 
 MIT License

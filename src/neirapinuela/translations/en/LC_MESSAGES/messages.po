@@ -286,6 +286,10 @@ msgstr ""
 msgid "Welcome to our family website"
 msgstr ""
 
+#: src/neirapinuela/templates/index.html:11
+msgid "Explore our apps"
+msgstr "Explore our apps"
+
 #: src/neirapinuela/templates/index.html:18
 msgid "Meet the Neira Pinuela family"
 msgstr ""
@@ -498,10 +502,6 @@ msgstr "Mass"
 msgid "Conjunto"
 msgstr "Set"
 
-#: src/neirapinuela/templates/apps/geografia.html:250
-msgid "Ocultar nombres"
-msgstr "Hide names"
-
 #: src/neirapinuela/templates/apps/geografia.html:259
 msgid "Aciertos:"
 msgstr "Score:"
@@ -526,6 +526,38 @@ msgstr "Total"
 #: src/neirapinuela/templates/apps/geografia.html:290
 msgid "Copiado"
 msgstr "Copied"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Modo de respuesta"
+msgstr "Answer mode"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Arrastrar"
+msgstr "Drag"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Escribir"
+msgstr "Type"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Escribe el nombre"
+msgstr "Type the name"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Volver al ejercicio"
+msgstr "Back to exercise"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Geografía - 1º ESO"
+msgstr "Geography - 1st ESO"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Países - 5º Primaria"
+msgstr "Countries - 5th Primary"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Capitales - 5º Primaria"
+msgstr "Capitals - 5th Primary"
 
 #: src/neirapinuela/templates/apps/index.html:9
 msgid "Our collection of family applications"

@@ -285,6 +285,10 @@ msgstr ""
 msgid "Welcome to our family website"
 msgstr ""
 
+#: src/neirapinuela/templates/index.html:11
+msgid "Explore our apps"
+msgstr ""
+
 #: src/neirapinuela/templates/index.html:18
 msgid "Meet the Neira Pinuela family"
 msgstr ""
