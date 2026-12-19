@@ -545,6 +545,18 @@ msgstr ""
 msgid "Elementos"
 msgstr ""
 
+#: templates/apps/geografia.html
+msgid "Arrastra aquí un marcador del mapa para quitarlo"
+msgstr ""
+
+#: templates/apps/geografia.html
+msgid "Papelera"
+msgstr ""
+
+#: templates/apps/geografia.html
+msgid "Suelta aquí para quitarlo"
+msgstr ""
+
 #: templates/apps/geografia.html:262
 msgid "Punto añadido"
 msgstr ""

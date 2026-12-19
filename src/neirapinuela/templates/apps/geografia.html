@@ -37,6 +37,8 @@
     /* Añade una altura fija o usa min-height */
     overflow: hidden;
     touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   #svg-holder,
@@ -121,7 +123,13 @@
   }
 
   .marker {
-    cursor: pointer;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .marker:active {
+    cursor: grabbing;
   }
 
   .marker circle {
@@ -186,7 +194,49 @@
     /* Ajusta la altura según necesites */
     overflow-y: auto;
     /* Scroll vertical */
+  }
 
+  .items-list-wrapper {
+    position: relative;
+  }
+
+  .delete-marker-target {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    color: #b02a37;
+    background: rgba(255, 255, 255, .94);
+    font-weight: 600;
+    text-align: center;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease, background-color .15s ease;
+  }
+
+  .delete-marker-target.visible {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .delete-marker-target.over {
+    color: #842029;
+    background: rgba(248, 215, 218, .96);
+  }
+
+  .delete-marker-target svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
   }
 </style>
 {% endblock %}
@@ -222,9 +272,9 @@
 
         <!-- Controles de Zoom -->
         <div class="zoom-controls btn-group-vertical">
-          <button id="btn-zoom-in" class="btn btn-light btn-sm" title="{{_('Acercar')}}">+</button>
-          <button id="btn-zoom-reset" class="btn btn-light btn-sm" title="{{_('Restablecer vista')}}">⟲</button>
-          <button id="btn-zoom-out" class="btn btn-light btn-sm" title="{{_('Alejar')}}">-</button>
+          <button type="button" id="btn-zoom-in" class="btn btn-light btn-sm" title="{{_('Acercar')}}">+</button>
+          <button type="button" id="btn-zoom-reset" class="btn btn-light btn-sm" title="{{_('Restablecer vista')}}">⟲</button>
+          <button type="button" id="btn-zoom-out" class="btn btn-light btn-sm" title="{{_('Alejar')}}">-</button>
         </div>
       </div>
       <div class="small text-muted mt-2">
@@ -286,7 +336,16 @@
 
           <div class="mt-3">
             <h2 class="h6">{{_('Elementos')}}</h2>
-            <div id="items-list" class="d-flex flex-wrap"></div>
+            <p id="delete-marker-hint" class="small text-muted mb-2">{{_('Arrastra aquí un marcador del mapa para quitarlo')}}</p>
+            <div class="items-list-wrapper">
+              <div id="items-list" class="d-flex flex-wrap"></div>
+              <div id="delete-marker-target" class="delete-marker-target" aria-hidden="true">
+                <svg viewBox="0 0 16 16" role="img" aria-label="{{_('Papelera')}}">
+                  <path d="M3 4h10M6 4V2.5h4V4m2-.5-.7 10H4.7L4 3.5m2.5 2v6m3-6v6" />
+                </svg>
+                <span>{{_('Suelta aquí para quitarlo')}}</span>
+              </div>
+            </div>
           </div>
 
         </div>
