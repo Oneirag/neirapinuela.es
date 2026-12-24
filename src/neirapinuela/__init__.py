@@ -8,8 +8,12 @@ oauth = OAuth()
 
 
 def get_locale():
-    from flask import request, session
+    from flask import current_app, request, session
 
+    if "LANGUAGE_COOKIE_MAX_AGE" in current_app.config:
+        language = request.cookies.get("language")
+        if language in ("es", "en"):
+            return language
     if "language" in session:
         return session["language"]
     return request.accept_languages.best_match(["es", "en"]) or "es"

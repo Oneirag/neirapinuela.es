@@ -13,6 +13,11 @@ https://github.com/nvkelso/natural-earth-vector
 Its Lambert Conformal Conic projection is centered on Europe to preserve the
 countries’ relative proportions.
 
+The extended Europe map for the 2.º ESO exercises uses Natural Earth 1:50m
+country geometry in the same Europe-centered Lambert Conformal Conic
+projection. It includes the European countries and transcontinental states
+shown in the reference map linked from the exercise.
+
 The source project is distributed under the MIT License:
 
 MIT License

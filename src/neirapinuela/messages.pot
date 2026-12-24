@@ -517,6 +517,18 @@ msgstr ""
 msgid "Europa"
 msgstr ""
 
+#: templates/apps/geografia.html
+msgid "Países - 2.º ESO"
+msgstr ""
+
+#: templates/apps/geografia.html
+msgid "Capitales - 2.º ESO"
+msgstr ""
+
+#: templates/apps/geografia.html
+msgid "Mapa de referencia:"
+msgstr ""
+
 #: templates/apps/geografia.html:211
 msgid "América del Norte"
 msgstr ""

@@ -179,6 +179,10 @@ class ProductionConfig(Config):
 class DevelopmentConfig(Config):
     DEBUG = True
     TESTING = False
+    # Local HTTP hosts cannot use the production domain or Secure cookies.
+    SESSION_COOKIE_DOMAIN = None
+    SESSION_COOKIE_SECURE = False
+    LANGUAGE_COOKIE_MAX_AGE = 10 * 365 * 24 * 60 * 60
 
 
 class TestingConfig(Config):

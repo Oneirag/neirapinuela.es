@@ -481,6 +481,18 @@ msgstr "Map"
 msgid "Europa"
 msgstr "Europe"
 
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Países - 2.º ESO"
+msgstr "Countries - 2nd ESO"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Capitales - 2.º ESO"
+msgstr "Capitals - 2nd ESO"
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Mapa de referencia:"
+msgstr "Reference map:"
+
 #: src/neirapinuela/templates/apps/geografia.html:235
 msgid "África"
 msgstr "Africa"

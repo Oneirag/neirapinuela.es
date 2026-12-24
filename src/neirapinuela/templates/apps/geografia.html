@@ -277,6 +277,11 @@
           <button type="button" id="btn-zoom-out" class="btn btn-light btn-sm" title="{{_('Alejar')}}">-</button>
         </div>
       </div>
+      <p id="map-attribution" class="small text-muted mt-2" hidden>
+        {{_('Mapa de referencia:')}}
+        <a href="https://ontheworldmap.com/europe/map-of-europe-hd.jpg"
+          target="_blank" rel="noopener noreferrer">OnTheWorldMap.com</a>
+      </p>
       <div class="small text-muted mt-2">
         <div class="small text-muted mt-2">
           <strong>{{_('Modo autor:')}}</strong> <kbd>Shift+Click</kbd> {{_('para capturar un punto')}} |
@@ -383,7 +388,9 @@
           europe: {
             puntos: "{{ url_for('static', filename='maps/europe.svg') }}",
             countries: "{{ url_for('static', filename='maps/europe_countries.svg') }}",
-            capitals: "{{ url_for('static', filename='maps/europe_countries.svg') }}"
+            capitals: "{{ url_for('static', filename='maps/europe_countries.svg') }}",
+            countries_2eso: "{{ url_for('static', filename='maps/europe_2eso.svg') }}",
+            capitals_2eso: "{{ url_for('static', filename='maps/europe_2eso.svg') }}"
           },
           africa: "{{ url_for('static', filename='maps/africa.jpg') }}",
           north_america: "{{ url_for('static', filename='maps/north_america.jpg') }}",
@@ -399,7 +406,9 @@
           europe: {
             puntos: "{{ url_for('static', filename='data/europe_puntos.json') }}",
             countries: "{{ url_for('static', filename='data/europe_countries.json') }}",
-            capitals: "{{ url_for('static', filename='data/europe_capitals.json') }}"
+            capitals: "{{ url_for('static', filename='data/europe_capitals.json') }}",
+            countries_2eso: "{{ url_for('static', filename='data/europe_2eso_countries.json') }}",
+            capitals_2eso: "{{ url_for('static', filename='data/europe_2eso_capitals.json') }}"
           },
           africa: {
             puntos: "{{ url_for('static', filename='data/africa_puntos.json') }}"
@@ -425,7 +434,9 @@
           europe: {
             puntos: "{{ _('Geografía - 1º ESO') }}",
             countries: "{{ _('Países - 5º Primaria') }}",
-            capitals: "{{ _('Capitales - 5º Primaria') }}"
+            capitals: "{{ _('Capitales - 5º Primaria') }}",
+            countries_2eso: "{{ _('Países - 2.º ESO') }}",
+            capitals_2eso: "{{ _('Capitales - 2.º ESO') }}"
           },
           africa: { puntos: "1.º ESO" },
           north_america: { puntos: "1.º ESO" },

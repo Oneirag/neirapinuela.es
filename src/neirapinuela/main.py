@@ -1,4 +1,12 @@
-from flask import Blueprint, render_template, session, redirect, url_for, request
+from flask import (
+    Blueprint,
+    current_app,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 from flask_babel import _, get_locale
 from flask_login import current_user
 from . import render_error
@@ -30,6 +38,18 @@ def index():
 def set_language(language):
     if language in ["es", "en"]:
         session["language"] = language
+        if "LANGUAGE_COOKIE_MAX_AGE" in current_app.config:
+            response = redirect(request.referrer or url_for("main.index"))
+            response.set_cookie(
+                "language",
+                language,
+                max_age=current_app.config["LANGUAGE_COOKIE_MAX_AGE"],
+                domain=current_app.config.get("SESSION_COOKIE_DOMAIN"),
+                secure=current_app.config.get("SESSION_COOKIE_SECURE", False),
+                httponly=True,
+                samesite="Lax",
+            )
+            return response
     return redirect(request.referrer or url_for("main.index"))
 
 
