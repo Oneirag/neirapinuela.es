@@ -480,6 +480,18 @@ msgstr ""
 msgid "Europa"
 msgstr ""
 
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Países - 2.º ESO"
+msgstr ""
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Capitales - 2.º ESO"
+msgstr ""
+
+#: src/neirapinuela/templates/apps/geografia.html
+msgid "Mapa de referencia:"
+msgstr ""
+
 #: src/neirapinuela/templates/apps/geografia.html:235
 msgid "África"
 msgstr ""

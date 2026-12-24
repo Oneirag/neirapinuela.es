@@ -142,6 +142,9 @@ const GeoApp = (() => {
 
   async function loadMapAndData() {
     clearVisuals();
+    const usesReferenceMap = state.currentMapKey === 'europe'
+      && ['countries_2eso', 'capitals_2eso'].includes(state.currentSetKey);
+    $('#map-attribution').hidden = !usesReferenceMap;
 
     const mapConfig = state.config.maps[state.currentMapKey];
     const mapUrl = typeof mapConfig === 'string'
@@ -308,7 +311,7 @@ const GeoApp = (() => {
       // Handle localized names
       let displayName = it.name;
       if (typeof it.name === 'object' && it.name !== null) {
-        const lang = window.currentLanguage || 'es';
+        const lang = getCurrentLanguage();
         displayName = it.name[lang] || it.name['es'] || '';
       }
 
@@ -711,7 +714,8 @@ const GeoApp = (() => {
   function isPointInsideMappedRegion(item, placed) {
     const isMappedRegionSet = (state.currentMapKey === 'iberia'
       && ['provincias', 'comunidades'].includes(state.currentSetKey))
-      || (state.currentMapKey === 'europe' && state.currentSetKey === 'countries');
+      || (state.currentMapKey === 'europe'
+        && ['countries', 'countries_2eso'].includes(state.currentSetKey));
     if (!isMappedRegionSet || typeof DOMPoint === 'undefined') return null;
 
     const mapSvg = state.svgHolder.querySelector('svg');
@@ -790,9 +794,15 @@ const GeoApp = (() => {
     $('#score-correct').textContent = String(correct);
   }
 
+  function getCurrentLanguage() {
+    return String(window.currentLanguage || document.documentElement.lang || 'es')
+      .split(/[-_]/, 1)[0]
+      .toLowerCase();
+  }
+
   function getItemName(item) {
     if (typeof item.name !== 'object' || item.name === null) return item.name || '';
-    const lang = window.currentLanguage || 'es';
+    const lang = getCurrentLanguage();
     return item.name[lang] || item.name.es || '';
   }
 

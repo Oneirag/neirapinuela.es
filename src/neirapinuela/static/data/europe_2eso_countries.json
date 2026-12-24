@@ -1,0 +1,706 @@
+{
+  "map": "europe",
+  "set": "countries_2eso",
+  "items": [
+    {
+      "id": "al",
+      "num": 1,
+      "name": {
+        "es": "Albania",
+        "en": "Albania"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 55.225,
+        "yPct": 80.428
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ad",
+      "num": 2,
+      "name": {
+        "es": "Andorra",
+        "en": "Andorra"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 36.773,
+        "yPct": 74.616
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "am",
+      "num": 3,
+      "name": {
+        "es": "Armenia",
+        "en": "Armenia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 79.757,
+        "yPct": 71.256
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "at",
+      "num": 4,
+      "name": {
+        "es": "Austria",
+        "en": "Austria"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 49.219,
+        "yPct": 65.777
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "az",
+      "num": 5,
+      "name": {
+        "es": "Azerbaiyán",
+        "en": "Azerbaijan"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 82.048,
+        "yPct": 69.729
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "by",
+      "num": 6,
+      "name": {
+        "es": "Bielorrusia",
+        "en": "Belarus"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 60.475,
+        "yPct": 50.608
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "be",
+      "num": 7,
+      "name": {
+        "es": "Bélgica",
+        "en": "Belgium"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 41.464,
+        "yPct": 57.763
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ba",
+      "num": 8,
+      "name": {
+        "es": "Bosnia y Herzegovina",
+        "en": "Bosnia and Herzegovina"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 52.945,
+        "yPct": 73.12
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "bg",
+      "num": 9,
+      "name": {
+        "es": "Bulgaria",
+        "en": "Bulgaria"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 60.012,
+        "yPct": 75.545
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "hr",
+      "num": 10,
+      "name": {
+        "es": "Croacia",
+        "en": "Croatia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 51.275,
+        "yPct": 69.476
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "cy",
+      "num": 11,
+      "name": {
+        "es": "Chipre",
+        "en": "Cyprus"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 70.201,
+        "yPct": 89.393
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "cz",
+      "num": 12,
+      "name": {
+        "es": "Chequia",
+        "en": "Czechia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 50.323,
+        "yPct": 60.673
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "dk",
+      "num": 13,
+      "name": {
+        "es": "Dinamarca",
+        "en": "Denmark"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 45.54,
+        "yPct": 47.218
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "sk",
+      "num": 14,
+      "name": {
+        "es": "Eslovaquia",
+        "en": "Slovakia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 53.548,
+        "yPct": 62.998
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "si",
+      "num": 15,
+      "name": {
+        "es": "Eslovenia",
+        "en": "Slovenia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 49.922,
+        "yPct": 68.943
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "es",
+      "num": 16,
+      "name": {
+        "es": "España",
+        "en": "Spain"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 31.127,
+        "yPct": 78.103
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ee",
+      "num": 17,
+      "name": {
+        "es": "Estonia",
+        "en": "Estonia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 57.541,
+        "yPct": 40.608
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "fi",
+      "num": 18,
+      "name": {
+        "es": "Finlandia",
+        "en": "Finland"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 57.499,
+        "yPct": 30.54
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "fr",
+      "num": 19,
+      "name": {
+        "es": "Francia",
+        "en": "France"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 38.687,
+        "yPct": 66.012
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ge",
+      "num": 20,
+      "name": {
+        "es": "Georgia",
+        "en": "Georgia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 78.029,
+        "yPct": 69.082
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "de",
+      "num": 21,
+      "name": {
+        "es": "Alemania",
+        "en": "Germany"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 45.553,
+        "yPct": 58.081
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "gr",
+      "num": 22,
+      "name": {
+        "es": "Grecia",
+        "en": "Greece"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 57.01,
+        "yPct": 82.755
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "nl",
+      "num": 23,
+      "name": {
+        "es": "Países Bajos",
+        "en": "Netherlands"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 42.414,
+        "yPct": 54.401
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "hu",
+      "num": 24,
+      "name": {
+        "es": "Hungría",
+        "en": "Hungary"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 54.028,
+        "yPct": 66.522
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "is",
+      "num": 25,
+      "name": {
+        "es": "Islandia",
+        "en": "Iceland"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 30.964,
+        "yPct": 20.975
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ie",
+      "num": 26,
+      "name": {
+        "es": "Irlanda",
+        "en": "Ireland"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 32.086,
+        "yPct": 49.235
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "it",
+      "num": 27,
+      "name": {
+        "es": "Italia",
+        "en": "Italy"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 46.281,
+        "yPct": 71.664
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "xk",
+      "num": 28,
+      "name": {
+        "es": "Kosovo",
+        "en": "Kosovo"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 55.78,
+        "yPct": 76.108
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "lv",
+      "num": 29,
+      "name": {
+        "es": "Letonia",
+        "en": "Latvia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 57.573,
+        "yPct": 44.25
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "li",
+      "num": 30,
+      "name": {
+        "es": "Liechtenstein",
+        "en": "Liechtenstein"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 45.077,
+        "yPct": 66.371
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "lt",
+      "num": 31,
+      "name": {
+        "es": "Lituania",
+        "en": "Lithuania"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 56.908,
+        "yPct": 48.692
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "lu",
+      "num": 32,
+      "name": {
+        "es": "Luxemburgo",
+        "en": "Luxembourg"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 42.359,
+        "yPct": 60.244
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "mk",
+      "num": 33,
+      "name": {
+        "es": "Macedonia del Norte",
+        "en": "North Macedonia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 56.587,
+        "yPct": 78.268
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "mt",
+      "num": 34,
+      "name": {
+        "es": "Malta",
+        "en": "Malta"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 49.371,
+        "yPct": 91.242
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "md",
+      "num": 35,
+      "name": {
+        "es": "Moldavia",
+        "en": "Moldova"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 62.069,
+        "yPct": 64.169
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "mc",
+      "num": 36,
+      "name": {
+        "es": "Mónaco",
+        "en": "Monaco"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 42.666,
+        "yPct": 73.37
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "me",
+      "num": 37,
+      "name": {
+        "es": "Montenegro",
+        "en": "Montenegro"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 54.073,
+        "yPct": 75.839
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "no",
+      "num": 38,
+      "name": {
+        "es": "Noruega",
+        "en": "Norway"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 46.553,
+        "yPct": 35.542
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "pl",
+      "num": 39,
+      "name": {
+        "es": "Polonia",
+        "en": "Poland"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 53.671,
+        "yPct": 55.938
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "pt",
+      "num": 40,
+      "name": {
+        "es": "Portugal",
+        "en": "Portugal"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 26.157,
+        "yPct": 76.865
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "gb",
+      "num": 41,
+      "name": {
+        "es": "Reino Unido",
+        "en": "United Kingdom"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 36.861,
+        "yPct": 48.415
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ru",
+      "num": 42,
+      "name": {
+        "es": "Rusia",
+        "en": "Russia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 70.372,
+        "yPct": 35.8
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ro",
+      "num": 43,
+      "name": {
+        "es": "Rumanía",
+        "en": "Romania"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 59.251,
+        "yPct": 68.636
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "sm",
+      "num": 44,
+      "name": {
+        "es": "San Marino",
+        "en": "San Marino"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 47.536,
+        "yPct": 73.492
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "va",
+      "num": 45,
+      "name": {
+        "es": "Ciudad del Vaticano",
+        "en": "Vatican City"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 47.435,
+        "yPct": 77.919
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "rs",
+      "num": 46,
+      "name": {
+        "es": "Serbia",
+        "en": "Serbia"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 55.541,
+        "yPct": 72.651
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "se",
+      "num": 47,
+      "name": {
+        "es": "Suecia",
+        "en": "Sweden"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 52.269,
+        "yPct": 25.635
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ch",
+      "num": 48,
+      "name": {
+        "es": "Suiza",
+        "en": "Switzerland"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 43.134,
+        "yPct": 66.946
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "tr",
+      "num": 49,
+      "name": {
+        "es": "Turquía",
+        "en": "Turkey"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 70.178,
+        "yPct": 79.241
+      },
+      "tol": 3.0
+    },
+    {
+      "id": "ua",
+      "num": 50,
+      "name": {
+        "es": "Ucrania",
+        "en": "Ukraine"
+      },
+      "type": "país",
+      "solution": {
+        "xPct": 64.586,
+        "yPct": 58.25
+      },
+      "tol": 3.0
+    }
+  ]
+}
